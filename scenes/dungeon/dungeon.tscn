@@ -107,6 +107,7 @@
 [ext_resource type="AudioStream" uid="uid://eceg8rmatom1" path="res://assets/sounds/plink.wav" id="104_yt1n6"]
 [ext_resource type="Script" uid="uid://dxet2vmqwq67g" path="res://scripts/camera.gd" id="105_v4fsq"]
 [ext_resource type="AudioStream" uid="uid://dg2jbkv8gr5ji" path="res://assets/sounds/unsorted/rotation.ogg" id="106_2bhl0"]
+[ext_resource type="PackedScene" uid="uid://7pwfca8tanen" path="res://objects/player/Player.tscn" id="108_susps"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wat4s"]
 shader = ExtResource("5_npiaq")
@@ -2004,6 +2005,9 @@ stream = ExtResource("106_2bhl0")
 
 [node name="ShakeTime" type="Timer" parent="Camera" unique_id=22531235]
 one_shot = true
+
+[node name="Player" parent="." unique_id=121708023 instance=ExtResource("108_susps")]
+position = Vector2(-1, -1)
 
 [connection signal="size_changed" from="SubViewport" to="UI/HUD/QuickVolume" method="_on_sub_viewport_size_changed"]
 [connection signal="timeout" from="UI/HUD/HP/Delay" to="UI/HUD" method="_on_timer_timeout"]

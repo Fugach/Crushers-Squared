@@ -5,7 +5,7 @@ enum Categories {BLOCKS, ENTITIES, OTHER}
 @onready var blocks_btn = $HSplitContainer/Categories/VBoxContainer/Blocks
 @onready var TilesBg: TileMapLayer = $"../../../TilesBg"
 @onready var TileSetBg : TileSet = TilesBg.tile_set
-@onready var ItemsList: GridContainer = $HSplitContainer/Items/List
+@onready var BgList: GridContainer = $HSplitContainer/Items/VBoxContainer/Backgrounds
 
 var last_placed_block_coords : Vector2i = Vector2i.MAX
 var items_group = ButtonGroup.new()
@@ -44,7 +44,7 @@ func _ready() -> void:
 		)
 		btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		btn.button_group = items_group
-		ItemsList.add_child(btn)
+		BgList.add_child(btn)
 
 func _process(delta: float) -> void:
 	var current_hovered_tile = TilesBg.local_to_map(TilesBg.to_local(TilesBg.get_global_mouse_position()))

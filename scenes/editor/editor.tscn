@@ -84,7 +84,6 @@ texture = ExtResource("7_qbwwq")
 3:0/0 = 0
 2:0/0 = 0
 2:1/0 = 0
-3:1/0 = 0
 1:3/0 = 0
 1:4/0 = 0
 1:5/0 = 0
@@ -96,6 +95,22 @@ texture = ExtResource("7_qbwwq")
 1:11/0 = 0
 1:12/0 = 0
 1:13/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+4:8/0 = 0
+4:9/0 = 0
+4:10/0 = 0
+4:11/0 = 0
+4:12/0 = 0
+4:13/0 = 0
+4:14/0 = 0
+4:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_m0oal"]
 sources/0 = SubResource("TileSetAtlasSource_5q5vg")
@@ -253,7 +268,6 @@ pivot_offset = Vector2(9, 9)
 texture_normal = ExtResource("3_5cfe8")
 
 [node name="Build" type="Control" parent="CanvasLayer/UI" unique_id=2085552403]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -316,15 +330,33 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 5.0
 color = Color(0.09985284, 0.09985284, 0.086104214, 0.95000005)
 
-[node name="List" type="GridContainer" parent="CanvasLayer/UI/Build/HSplitContainer/Items" unique_id=1577777062]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/Build/HSplitContainer/Items" unique_id=196379745]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Walls" type="GridContainer" parent="CanvasLayer/UI/Build/HSplitContainer/Items/VBoxContainer" unique_id=1577777062]
+layout_mode = 2
 theme_override_constants/h_separation = 2
 theme_override_constants/v_separation = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/Build/HSplitContainer/Items/VBoxContainer/Walls" unique_id=1453326549]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Стены"
+
+[node name="Backgrounds" type="GridContainer" parent="CanvasLayer/UI/Build/HSplitContainer/Items/VBoxContainer" unique_id=1218462050]
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/Build/HSplitContainer/Items/VBoxContainer/Backgrounds" unique_id=632861930]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+text = "Фоны"
 
 [node name="Description" type="ColorRect" parent="CanvasLayer/UI/Build/HSplitContainer" unique_id=1184834766]
 layout_mode = 2
@@ -366,6 +398,8 @@ script = ExtResource("11_qnluh")
 
 [node name="place" type="AudioStreamPlayer2D" parent="." unique_id=276066231]
 stream = ExtResource("11_syr16")
+
+[node name="TilesWalls" type="TileMapLayer" parent="." unique_id=1917389248]
 
 [connection signal="timeout" from="CanvasLayer/UI/Tips/How2Move/MoveVisibilityTime" to="." method="_on_visibility_time_timeout"]
 [connection signal="pressed" from="CanvasLayer/UI/Tips/Hotkeys/Build" to="CanvasLayer/UI/Build" method="_on_build_pressed"]

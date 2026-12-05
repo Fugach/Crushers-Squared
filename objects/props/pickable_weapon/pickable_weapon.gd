@@ -10,7 +10,6 @@ const weapons : Dictionary = {
 }
 
 @onready var Sprite : AnimatedSprite2D = $AnimatedSprite2D
-@onready var player = GlobalVars.player
 
 func _ready() -> void:
 	SpawnCooldown.start()
@@ -43,9 +42,9 @@ func pick_up(character : Node2D):
 					var new_weapon = load(weapons[weapon]).instantiate()
 					new_weapon.my_owner = character
 					#new_weapon.my_slot = x
-					player.call_deferred("add_child", new_weapon)
+					GlobalVars.player.call_deferred("add_child", new_weapon)
 					GlobalVars.player.inventory.set(x, new_weapon)
-					GlobalVars.slots_node.call_deferred('update')
+					#GlobalVars.slots_node.call_deferred('update')
 					GlobalVars.player.call_deferred('switch_to', x)
 					queue_free()
 					return

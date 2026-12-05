@@ -7,17 +7,13 @@ extends Node2D
 @onready var HUD : CanvasLayer = $UI/HUD
 @onready var HPBar : TextureProgressBar = $UI/HUD/HP/HPBar
 @onready var Table : Control = $UI/HUD/Table
-
+@onready var player: CharacterBody2D = $Player
 @onready var Camera : Camera2D = $Camera
 
 const PLAYER = preload("uid://7pwfca8tanen")
 
 func _ready() -> void:
-	var player = PLAYER.instantiate()
-	player.name = 'Player'
-	add_child(player)
-	player = $Player
-	GlobalVars.slots_node = get_node("/root/main/UI/HUD/Slots")
+	#GlobalVars.slots_node = get_node("/root/main/UI/HUD/Slots")
 	GlobalVars.player = player
 	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	load_config()

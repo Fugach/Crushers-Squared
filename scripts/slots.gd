@@ -17,7 +17,7 @@ func _process(delta: float) -> void:
 	Border.global_position = lerp(
 		Border.global_position,
 		ui_slots.get(current).global_position,
-		25 * delta
+		0.8
 	)
 
 func add_slot():

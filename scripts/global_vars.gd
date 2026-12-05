@@ -2,14 +2,13 @@ extends Node
 
 var player : CharacterBody2D
 var main_node : Node2D
-var slots_node : Control
 
 var WEAPON = preload("uid://d18mm0obf3dqi")
 var ROCKET = preload("uid://cfex0tmkaj6q4")
 var FLAME = preload("uid://b031wyq3p3dvw")
 var BULLET = preload("uid://csr8w1qcnqlbd")
 
-
+# ---------- КУРСОРЫ ----------
 const DEFAULT = preload("uid://bemiao6fdt5rx")
 const DEFAULT_CLICKED = preload("uid://byb7c1x4ap1xh")
 const GOOD = preload("uid://bf4lredv4dfre")
@@ -27,6 +26,10 @@ const WAIT = preload("uid://c2f5luxocn7rb")
 
 var cleared_rooms : Dictionary = {}
 
+# ---- ШЕЙДЕРЫ -----
+var OUTLINE = ShaderMaterial.new()
+
+
 var stats : Dictionary = {
 	'time' = 0.0,
 	'kills' = 0,
@@ -35,6 +38,7 @@ var stats : Dictionary = {
 }
 
 func _init() -> void:
+	OUTLINE.shader = preload("uid://vkmkwb40doqg")
 	Input.set_custom_mouse_cursor(DEFAULT, Input.CURSOR_ARROW)
 	Input.set_custom_mouse_cursor(TEXT, Input.CURSOR_IBEAM, Vector2(7 * 3, 6 * 3))
 	Input.set_custom_mouse_cursor(POINTER, Input.CURSOR_POINTING_HAND)

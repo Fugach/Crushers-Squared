@@ -44,16 +44,16 @@ func _ready() -> void:
 	if OS.is_debug_build():
 		is_debugging = true
 	GlobalVars.player = self
+	GlobalVars.main_node = get_parent()
 	Slots.add_slot()
 	Slots.add_slot()
-	
-	for x in ['FLAMETHROWER', 'SHOTGUN', 'ROCKET_LAUNCHER']:
-		var new = GlobalVars.WEAPON.instantiate()
-		new.weapon = x
-		new.global_position = global_position + Vector2(0, 10)
-		get_parent().add_child(new)
-		new.freeze = true
-		new.SpawnCooldown.stop()
+	#for x in ['FLAMETHROWER', 'SHOTGUN', 'ROCKET_LAUNCHER']:
+		#var new = GlobalVars.WEAPON.instantiate()
+		#new.weapon = x
+		#new.global_position = global_position + Vector2(0, 10)
+		#get_parent().add_child(new)
+		#new.freeze = true
+		#new.SpawnCooldown.stop()
 
 func _physics_process(delta: float) -> void:
 	var previous_velocity = velocity
@@ -330,8 +330,8 @@ func switch_to(slot : int):
 	
 	if current_weapon == null:
 		Input.set_custom_mouse_cursor(GlobalVars.DEFAULT, Input.CURSOR_ARROW, Vector2(0, 0))
-		RightHand.global_position = global_position + Vector2(7, 1)
-		LeftHand.global_position = global_position + Vector2(-7, 1)
+		#RightHand.global_position = global_position + Vector2(7, 1)
+		#LeftHand.global_position = global_position + Vector2(-7, 1)
 	else:
 		Input.set_custom_mouse_cursor(current_weapon.my_cursor, Input.CURSOR_ARROW, Vector2(5 * 3, 5 * 3))
 		current_weapon.show()
@@ -426,8 +426,18 @@ func _on_slide_coyote_timeout() -> void:
 	state = PlayerState.IDLE
 	$Sprite.rotation = 0
 
-func _on_pick_up_area_entered(body: Node2D) -> void:
+func _on_interaction_area_entered(body) -> void:
+	print(body.get_class())
 	if body.has_method("pick_up") and not is_picking_up_weapon and inventory.values().has(null):
 		is_picking_up_weapon = true
 		body.pick_up(self)
 		set_deferred("is_picking_up_weapon", false)
+	elif body is Ladder:
+		print('hi')
+		body.material = GlobalVars.OUTLINE
+
+
+func _on_interaction_area_2d_body_exited(body: Node2D) -> void:
+	if body is Ladder:
+		print('bye')
+		body.material = null
