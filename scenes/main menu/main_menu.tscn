@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1x5v2og6yriv"]
 
-[ext_resource type="Script" path="res://main_menu.gd" id="1_fu7sn"]
+[ext_resource type="Script" uid="uid://dkpuqxf15icc6" path="res://scenes/main menu/main_menu.gd" id="1_fu7sn"]
 [ext_resource type="Shader" uid="uid://dwmr157brsa3w" path="res://assets/shaders/crt_OpenGL.gdshader" id="2_0o4t1"]
 [ext_resource type="AudioStream" uid="uid://biw2ws4aiws52" path="res://assets/sounds/ui/crt_noise.ogg" id="4_jix8l"]
 [ext_resource type="AudioStream" uid="uid://cnkdtr18gm8lj" path="res://assets/sounds/ui/choose.ogg" id="5_glbon"]
@@ -58,7 +58,11 @@ content_margin_right = 0.0
 
 [node name="Control" type="Control" unique_id=1402870758]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_fu7sn")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=873748318]
@@ -67,14 +71,22 @@ layer = 0
 [node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=1079933305]
 material = SubResource("ShaderMaterial_06t4h")
 use_parent_material = true
-offset_right = 640.0
-offset_bottom = 360.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1255223183]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 360.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.12109375, 0.080886856, 0.04067993, 1)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=22106723]
@@ -251,6 +263,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_jix8l")
 
 [node name="music" type="AudioStreamPlayer2D" parent="." unique_id=112214763]
 stream = ExtResource("10_0o4t1")
+volume_db = -20.0
 bus = &"Music"
 playback_type = 1
 parameters/looping = true

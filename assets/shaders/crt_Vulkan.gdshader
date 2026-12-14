@@ -41,7 +41,7 @@ uniform float scan_line_strength :hint_range(-12.0, -1.0) = -8.0;
 uniform float pixel_strength :hint_range(-4.0, 0.0) = 0.0;
 
 float random(vec2 uv){
-    return fract(cos(uv.x * 83.4827 + uv.y * 92.2842) * 43758.5453123);
+	return fract(cos(uv.x * 83.4827 + uv.y * 92.2842) * 43758.5453123);
 }
 
 vec3 fetch_pixel(vec2 uv, vec2 off){
@@ -65,7 +65,7 @@ vec2 Dist(vec2 pos){
 	pos = pos * resolution;
 	return - ((pos - floor(pos)) - vec2(0.5));
 }
-    
+	
 // 1D Gaussian.
 float Gaus(float pos, float scale){ return exp2(scale * pos * pos); }
 
