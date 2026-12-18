@@ -8,11 +8,11 @@ extends Node2D
 @onready var GrabRight = $Sprite2D/GrabRight
 
 var BULLET : PackedScene = GlobalVars.BULLET
-var my_owner
-var can_shoot : bool = true
-const my_name = "shotgun"
+var my_owner : Node2D = null
+const type : GlobalVars.Weapons = GlobalVars.Weapons.SHOTGUN
 const my_cursor = GlobalVars.SPLASH
 var accuracy : float = 0.05 # default: 0.05
+var can_shoot : bool = true
 
 func _process(delta: float) -> void:
 	if my_owner == GlobalVars.player:

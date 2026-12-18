@@ -4,12 +4,12 @@ extends Node2D
 @onready var GrabRight: Marker2D = $Sprite2D/GrabRight
 
 
-var my_owner
-var can_shoot : bool = false
+const my_cursor = GlobalVars.SPLASH
+var my_owner : Node2D = null
+const type : GlobalVars.Weapons = GlobalVars.Weapons.FLAMETHROWER
 var my_slot : int
 var temperature : float = 25
-const my_name = 'flamethrower'
-const my_cursor = GlobalVars.SPLASH
+var can_shoot : bool = false
 
 func _ready() -> void:
 	pass # Replace with function body.

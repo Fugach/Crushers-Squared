@@ -12,8 +12,8 @@ var ROCKET = GlobalVars.ROCKET
 
 var can_shoot: bool = true
 var current_angle: float = 0.0
-var my_owner
-const my_name = "rocket_launcher"
+var my_owner : Node2D = null
+const type : GlobalVars.Weapons = GlobalVars.Weapons.ROCKET_LAUNCHER
 const my_cursor = GlobalVars.SPLASH
 
 func _process(delta: float) -> void:

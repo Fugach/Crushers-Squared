@@ -1,56 +1,55 @@
 extends Control
 
-@onready var ui_slots : Array[Node2D] = [get_node("0")]
-@onready var Border: Sprite2D = $Current
+@onready var box_container: BoxContainer = $BoxContainer
+@onready var ui_slots : Array[TextureButton] = [$"BoxContainer/0"]
+@onready var selector: Sprite2D = $Current
+
+const EMPTY = preload("uid://d0lihokvpkx2s")
+const PISTOL = preload("uid://cchgved8conpv")
+const ROCKET_LAUNCHER = preload("uid://cdah5x13dmpmc")
+const SHOTGUN = preload("uid://3hj22n845p05")
+const UNKNOWN = preload("uid://b1uji6gi8lyat")
+var textures : Dictionary = {
+	GlobalVars.Weapons.NOTHING: EMPTY,
+	GlobalVars.Weapons.PISTOL: PISTOL,
+	GlobalVars.Weapons.ROCKET_LAUNCHER: ROCKET_LAUNCHER,
+	GlobalVars.Weapons.SHOTGUN: SHOTGUN,
+}
 
 var current : int = 0
-const SLOT = preload("uid://c3qxg2ahr7shg")
 
 func _ready() -> void:
 	update()
-	Border.global_position = ui_slots.get(current).global_position
+	selector.global_position = ui_slots.get(current).global_position
 
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		add_slot()
-	Border.global_position = lerp(
-		Border.global_position,
-		ui_slots.get(current).global_position,
-		0.8
-	)
+	selector.global_position = ui_slots.get(current).global_position
 
-func add_slot():
+func add_slot() -> void:
 	if len(ui_slots) > 8:
 		return
 	GlobalVars.player.inventory[len(GlobalVars.player.inventory)] = null
-	var new_slot = SLOT.instantiate()
-	new_slot.name = str(int(ui_slots[len(ui_slots) - 1].name) + 1)
-	new_slot.play('empty')
-	add_child(new_slot)
+	var new_slot : TextureButton = TextureButton.new()
+	new_slot.texture_normal = EMPTY
+	new_slot.pressed.connect(func select() -> void: current = len(ui_slots))
+	new_slot.name = str(len(ui_slots))
+	box_container.add_child(new_slot)
 	ui_slots.append(new_slot)
 	update()
 
-func update():
-	for i in len(ui_slots):
-		match GlobalConfig.get_value('hud', 'Hotbar_layout'):
-			'VERTICAL':
-				ui_slots[i].position = Vector2(
-					10,
-					get_viewport_rect().size.y / 2.0 + i * 18 + (2 * i) - (len(ui_slots) * 18 / 2.0)
-				)
-			'HORIZONTAL':
-				ui_slots[i].position = Vector2(
-					get_viewport_rect().size.x / 2.0 + i * 18 + (2 * i) - (len(ui_slots) * 18 / 2.0),
-					10
-				)
+func update() -> void:
 	if GlobalVars.player == null:
 		return
-	for i in len(ui_slots):
-		if GlobalVars.player.inventory[i] != null:
-			if ui_slots[i].sprite_frames.has_animation(GlobalVars.player.inventory[i].my_name):
-				ui_slots[i].play(GlobalVars.player.inventory[i].my_name)
-			else:
-				ui_slots[i].play('unknown')
+	for i in range(len(ui_slots)):
+		var slot : TextureButton = ui_slots[i]
+		var weapon : Node2D = GlobalVars.player.inventory.get(i)
+		if weapon == null:
+			slot.texture_normal = EMPTY
 		else:
-			ui_slots[i].play('empty')
+			var tex : CompressedTexture2D = textures.get(weapon.type)
+			if tex == null:
+				tex = UNKNOWN
+			slot.texture_normal = tex

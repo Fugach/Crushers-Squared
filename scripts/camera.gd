@@ -21,16 +21,19 @@ func _process(delta: float) -> void:
 	elif Input.is_action_just_released("zoom_out"):
 		zoom.x = max(zoom.x - 1.5 * delta, 0.4)
 		zoom.y = max(zoom.y - 1.5 * delta, 0.4)
-	if Input.is_action_just_pressed("test1"):
-		$AudioStreamPlayer2D.play()
-		rotation -= PI / 2
-		GlobalVars.player.current_gravity = round(GlobalVars.player.current_gravity.rotated(PI / -2))
-		GlobalVars.player.global_rotation = round(rotation)
-	elif Input.is_action_just_pressed("test2"):
-		$AudioStreamPlayer2D.play()
-		rotation += PI / 2
-		GlobalVars.player.current_gravity = round(GlobalVars.player.current_gravity.rotated(PI / 2))
-		GlobalVars.player.global_rotation = round(rotation)
+	# Старый тестовый код вращения сцены.
+	# Нужно явно доработать состояния и положение игрока при нестандартной гравитации.
+	#if Input.is_action_just_pressed("test1"):
+	#	$AudioStreamPlayer2D.play()
+	#	rotation -= PI / 2
+	#	GlobalVars.player.current_gravity = round(GlobalVars.player.current_gravity.rotated(PI / -2))
+	#	GlobalVars.player.global_rotation = round(rotation)
+	#elif Input.is_action_just_pressed("test2"):
+	#	$AudioStreamPlayer2D.play()
+	#	rotation += PI / 2
+	#	GlobalVars.player.current_gravity = round(GlobalVars.player.current_gravity.rotated(PI / 2))
+	#	GlobalVars.player.global_rotation = round(rotation)
+
 func shake(time, power):
 	is_shaking = true
 	shake_power = power 

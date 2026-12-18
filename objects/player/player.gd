@@ -19,7 +19,7 @@ var direction : int = 1
 var last_animation : String = ""
 
 enum PlayerState {IDLE, SLIDING, SLAMMING, NOCLIPPING, SQUISHED}
-var state = PlayerState.IDLE
+var state : PlayerState = PlayerState.IDLE
 var is_falling_fast : bool = false
 var is_running : bool = false
 var can_jump : bool = true
@@ -29,16 +29,16 @@ var is_noclipping : bool = false
 var is_picking_up_weapon : bool = false
 
 @onready var Slots : Control = $"../UI/HUD/Slots"
+@onready var HUD: CanvasLayer = $"../UI/HUD"
 
-@onready var FALL_PARTICLES = preload("uid://3jklnx6aump3")
-@onready var WEAPON = GlobalVars.WEAPON
+@onready var FALL_PARTICLES := preload("uid://3jklnx6aump3")
 @onready var Camera : Camera2D = $"../Camera"
 @onready var Anims : AnimationPlayer = $AnimationPlayer
 @onready var RunTiming : Timer = $RunTiming
 @onready var slide_loop : AudioStreamPlayer2D = $wall_slide_loop
 
-@onready var RightHand = $RightHand
-@onready var LeftHand = $LeftHand
+@onready var RightHand := $RightHand
+@onready var LeftHand := $LeftHand
 
 func _ready() -> void:
 	if OS.is_debug_build():
@@ -47,16 +47,9 @@ func _ready() -> void:
 	GlobalVars.main_node = get_parent()
 	Slots.add_slot()
 	Slots.add_slot()
-	#for x in ['FLAMETHROWER', 'SHOTGUN', 'ROCKET_LAUNCHER']:
-		#var new = GlobalVars.WEAPON.instantiate()
-		#new.weapon = x
-		#new.global_position = global_position + Vector2(0, 10)
-		#get_parent().add_child(new)
-		#new.freeze = true
-		#new.SpawnCooldown.stop()
 
 func _physics_process(delta: float) -> void:
-	var previous_velocity = velocity
+	var previous_velocity : Vector2 = velocity
 	
 	if stats['HP'] > 0:
 		walk(delta)
@@ -68,10 +61,10 @@ func _physics_process(delta: float) -> void:
 
 	
 	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i)
-		var collider = collision.get_collider()
+		var collision : KinematicCollision2D = get_slide_collision(i)
+		var collider := collision.get_collider()
 		if collider is RigidBody2D:
-			var normal = collision.get_normal()
+			var normal : Vector2 = collision.get_normal()
 			if previous_velocity.x + previous_velocity.y > stats['MAX_SPEED'] * 2:
 				collider.apply_impulse(previous_velocity * normal * -0.15)
 			else:
@@ -86,18 +79,18 @@ func _process(_delta: float) -> void:
 	if is_debugging:
 		debug()
 
-func debug():
+func debug() -> void:
 	if Input.is_action_just_pressed('spawn_ENEMY'):
-		var new_enemy = Debug.ENEMY.instantiate()
+		var new_enemy : Node2D  = Debug.ENEMY.instantiate()
 		new_enemy.global_position = get_global_mouse_position()
 		get_parent().add_child(new_enemy)
 	if Input.is_action_just_pressed("spawn_BOX"):
-		var new_box = Debug.BOX.instantiate()
+		var new_box : Node2D  = Debug.BOX.instantiate()
 		new_box.global_position = get_global_mouse_position()
 		get_parent().add_child(new_box)
 	if Input.is_action_just_pressed("spawn_PISTOL"):
-		var new_weapon = Debug.WEAPON.instantiate()
-		new_weapon.weapon = 'FLAMETHROWER'
+		var new_weapon : Node2D = GlobalVars.PICKABLE_WEAPON.instantiate()
+		new_weapon.type = GlobalVars.Weapons.PISTOL
 		new_weapon.global_position = get_global_mouse_position()
 		get_parent().add_child(new_weapon)
 	
@@ -128,7 +121,7 @@ func debug():
 			velocity *= 4
 		move_and_slide()
 
-func walk(delta : float):
+func walk(delta : float) -> void:
 	if Input.is_action_just_pressed("move_down") and is_on_floor():
 		Anims.play("squish")
 		state = PlayerState.SQUISHED
@@ -159,7 +152,7 @@ func walk(delta : float):
 		else:
 			velocity.x *= 0.99
 
-func slide(delta : float):
+func slide(delta : float) -> void:
 	if is_on_wall_only() and velocity.y > 0 and\
 	Input.get_axis('move_left', 'move_right') == sign(get_wall_normal().x) * -1:
 		state = PlayerState.SLIDING
@@ -179,7 +172,7 @@ func slide(delta : float):
 		slide_loop.volume_db = -80.0
 	velocity.y += current_gravity.y * delta * (0.1 if state == PlayerState.SLIDING else 1.0)
 
-func jump():
+func jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor() and can_jump:
 		if Anims.current_animation == "slam_stop":
 			velocity.y += stats['JUMP_POWER'] * 1.3
@@ -203,7 +196,7 @@ func jump():
 		stats['WALLJUMPS'] = stats['MAX_WALLJUMPS']
 		$JumpCoyoteTime.start()
 
-func fall():
+func fall() -> void:
 	# мультяшый эффект падения и свист воздуха
 	if velocity.y > stats['WEIGHT']:
 		is_falling_fast = true
@@ -223,7 +216,9 @@ func fall():
 		is_falling_fast = false
 		state = PlayerState.IDLE
 		$slam.emitting = false
-		Camera.shake(0.1, 5)
+		Camera.shake(0.1, 10)
+		HUD.shake(0.1, 10)
+		
 		$Sprite.scale = Vector2(1, 1)
 		Anims.play("slam_stop")
 		
@@ -249,7 +244,7 @@ func fall():
 			   body.has_method("damage"):
 				body.damage(10, 'fall')
 
-func use_weapon():
+func use_weapon() -> void:
 	if current_weapon == null:
 		animate_hands()
 		return
@@ -264,7 +259,7 @@ func use_weapon():
 	if Input.is_action_pressed('lmb'):
 		current_weapon.shoot()
 
-func push(pwr, dir):
+func push(pwr, dir) -> void:
 	if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
 		velocity += pwr * Vector2(-1, -1) / 2
 	elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
@@ -272,7 +267,7 @@ func push(pwr, dir):
 	else:
 		velocity += pwr * dir / 2
 
-func damage(amount, type):
+func damage(amount, type) -> void:
 	if $damage_cooldown.is_stopped():
 		$damage_cooldown.start()
 		stats['HP'] -= amount
@@ -295,7 +290,7 @@ func _input(event: InputEvent) -> void:
 		$slam.emitting = true
 	
 	if text.is_valid_int():
-		var num = int(text)
+		var num : int = int(text)
 		if num <= 9 and num > 0 and num <= len(inventory) and num != (Slots.current + 1):
 			switch_to(num % (len(inventory) + 1) - 1)
 	
@@ -308,13 +303,13 @@ func _input(event: InputEvent) -> void:
 			inventory[Slots.current] = null
 			Slots.update()
 			switch_to(Slots.current)
-			var result = WEAPON.instantiate()
+			var result : RigidBody2D = GlobalVars.PICKABLE_WEAPON.instantiate()
 			result.weapon = item.my_name.to_upper()
 			item.queue_free()
 			result.global_position = global_position + Vector2(sign(global_position.x - get_global_mouse_position().x) * -10, -5)
 			result.apply_force(10000 * Vector2(1, 1) * Vector2(sign(global_position.x - get_global_mouse_position().x), 1))
 			get_parent().add_child(result)
-func switch_to(slot : int):
+func switch_to(slot : int) -> void:
 	RightHand.reparent(self)
 	LeftHand.reparent(self)
 	RightHand.global_rotation = 0.0
@@ -346,7 +341,7 @@ func switch_to(slot : int):
 		LeftHand.global_position = current_weapon.GrabLeft.global_position
 		LeftHand.global_rotation = current_weapon.GrabLeft.global_rotation
 
-func animate_hands():
+func animate_hands() -> void:
 	match state:
 		PlayerState.SLIDING:
 			RightHand.global_position = lerp(
@@ -405,7 +400,7 @@ func animate_hands():
 				0.2
 			)
 
-func respawn():
+func respawn() -> void:
 	if Camera == null:
 		Camera = $"../Camera2D"
 	state = PlayerState.IDLE
@@ -417,7 +412,7 @@ func respawn():
 	Anims.play("RESET")
 	stats['HP'] = stats['MAX_HP']
 
-func set_stat(what : String, amount):
+func set_stat(what : String, amount) -> void:
 	stats[what] = amount
 
 func animation_finished(anim_name: StringName) -> void:
@@ -427,17 +422,11 @@ func _on_slide_coyote_timeout() -> void:
 	$Sprite.rotation = 0
 
 func _on_interaction_area_entered(body) -> void:
-	print(body.get_class())
 	if body.has_method("pick_up") and not is_picking_up_weapon and inventory.values().has(null):
 		is_picking_up_weapon = true
 		body.pick_up(self)
 		set_deferred("is_picking_up_weapon", false)
-	elif body is Ladder:
-		print('hi')
-		body.material = GlobalVars.OUTLINE
 
 
 func _on_interaction_area_2d_body_exited(body: Node2D) -> void:
-	if body is Ladder:
-		print('bye')
-		body.material = null
+	pass

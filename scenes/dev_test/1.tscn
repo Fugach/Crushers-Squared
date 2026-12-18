@@ -44,6 +44,8 @@
 [ext_resource type="AudioStream" uid="uid://dg2jbkv8gr5ji" path="res://assets/sounds/unsorted/rotation.ogg" id="42_rqfj8"]
 [ext_resource type="Texture2D" uid="uid://cskyoqckiu85p" path="res://assets/textures/tiles/outside.png" id="43_rqfj8"]
 [ext_resource type="PackedScene" uid="uid://cuhh1525nl30u" path="res://objects/ladder/ladder.tscn" id="44_jd28s"]
+[ext_resource type="Shader" uid="uid://bjhc1gedcfchq" path="res://assets/shaders/my_own_first_shader.gdshader" id="45_trir8"]
+[ext_resource type="Texture2D" uid="uid://b2tvfl8cqi60j" path="res://assets/textures/babax.png" id="46_s3ugp"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ge4h8"]
 shader = ExtResource("4_rqfj8")
@@ -541,6 +543,9 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_jd28s")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kjcs7"]
+shader = ExtResource("45_trir8")
+
 [node name="Node2D" type="Node2D" unique_id=1396276512]
 
 [node name="UI" type="Control" parent="." unique_id=422224236]
@@ -893,6 +898,11 @@ tile_map_data = PackedByteArray("AAD9/wMAAAABAAAAAAD+/wMAAAABAAAAAAD8/wMAAAABAAA
 tile_set = SubResource("TileSet_m0oal")
 
 [node name="Player" parent="." unique_id=121708023 instance=ExtResource("1_td68g")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=677790328]
+material = SubResource("ShaderMaterial_kjcs7")
+position = Vector2(-236, -50)
+texture = ExtResource("46_s3ugp")
 
 [connection signal="timeout" from="UI/HUD/HP/Delay" to="UI/HUD" method="_on_timer_timeout"]
 [connection signal="value_changed" from="UI/HUD/HP/HPBar" to="UI/HUD" method="_on_hp_bar_value_changed"]

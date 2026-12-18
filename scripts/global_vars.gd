@@ -1,12 +1,20 @@
 extends Node
 
+enum Weapons {
+	NOTHING,
+	PISTOL,
+	SHOTGUN,
+	ROCKET_LAUNCHER,
+	FLAMETHROWER
+}
+
 var player : CharacterBody2D
 var main_node : Node2D
 
-var WEAPON = preload("uid://d18mm0obf3dqi")
-var ROCKET = preload("uid://cfex0tmkaj6q4")
-var FLAME = preload("uid://b031wyq3p3dvw")
-var BULLET = preload("uid://csr8w1qcnqlbd")
+var PICKABLE_WEAPON : PackedScene = preload("uid://d18mm0obf3dqi")
+var ROCKET : PackedScene = preload("uid://cfex0tmkaj6q4")
+var FLAME : PackedScene = preload("uid://b031wyq3p3dvw")
+var BULLET : PackedScene = preload("uid://csr8w1qcnqlbd")
 
 # ---------- КУРСОРЫ ----------
 const DEFAULT = preload("uid://bemiao6fdt5rx")
@@ -27,8 +35,10 @@ const WAIT = preload("uid://c2f5luxocn7rb")
 var cleared_rooms : Dictionary = {}
 
 # ---- ШЕЙДЕРЫ -----
-var OUTLINE = ShaderMaterial.new()
-
+#var OUTLINE = ShaderMaterial.new()
+const CRT_VULKAN = preload("uid://6a2bvi38ul1s")
+const CRT_OPEN_GL = preload("uid://dwmr157brsa3w")
+const OUTLINE = preload("uid://vkmkwb40doqg")
 
 var stats : Dictionary = {
 	'time' = 0.0,
@@ -38,7 +48,6 @@ var stats : Dictionary = {
 }
 
 func _init() -> void:
-	OUTLINE.shader = preload("uid://vkmkwb40doqg")
 	Input.set_custom_mouse_cursor(DEFAULT, Input.CURSOR_ARROW)
 	Input.set_custom_mouse_cursor(TEXT, Input.CURSOR_IBEAM, Vector2(7 * 3, 6 * 3))
 	Input.set_custom_mouse_cursor(POINTER, Input.CURSOR_POINTING_HAND)
@@ -46,7 +55,7 @@ func _init() -> void:
 	Input.set_custom_mouse_cursor(WAIT, Input.CURSOR_WAIT)
 	Input.set_custom_mouse_cursor(WAIT, Input.CURSOR_BUSY)
 
-func apply_CRT(body_material):
+func apply_CRT(body_material : Material) -> void:
 	if str(RenderingServer.get_current_rendering_method()) == "gl_compatibility":
 		body_material.shader = preload("uid://dwmr157brsa3w")
 		body_material.set_shader_parameter("brightness", 0.8)
@@ -66,7 +75,7 @@ func apply_CRT(body_material):
 		body_material.set_shader_parameter("glow_strength", 1.5)
 		body_material.set_shader_parameter("glow_threshold", 0.05)
 	elif str(RenderingServer.get_current_rendering_method()) == "forward_plus":
-		body_material.shader = preload("uid://difxyhauojrf4")
+		body_material.shader = CRT_VULKAN
 		body_material.set_shader_parameter("resolution", Vector2(1280, 720))
 		body_material.set_shader_parameter("warp_amount", 0.257)
 		body_material.set_shader_parameter("noise_amount", 0.02)

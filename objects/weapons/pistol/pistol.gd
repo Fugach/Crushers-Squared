@@ -7,23 +7,24 @@ extends Node2D
 @onready var GrabLeft = $Sprite2D/GrabLeft
 @onready var GrabRight = $Sprite2D/GrabRight
 
-var BULLET = GlobalVars.BULLET
-var my_owner
+
+var BULLET : PackedScene = GlobalVars.BULLET
+var my_owner : Node2D = null
+const type : GlobalVars.Weapons = GlobalVars.Weapons.PISTOL
 var can_shoot : bool = false
-const my_name = "pistol"
 const my_cursor = GlobalVars.HITSCAN
 
 func _process(delta: float) -> void:
 	logic()
 
-func logic():
+func logic() -> void:
 	var angle = int(global_rotation_degrees) % 360
 	if abs(angle) < 90:
 		Sprite.scale.y = 1
 	else:
 		Sprite.scale.y = -1
 
-func shoot():
+func shoot() -> void:
 	if not can_shoot:
 		return
 	else:
@@ -42,10 +43,10 @@ func shoot():
 	get_node("/root/main").add_child(new_bullet)
 	ShootCooldown.start()
 
-func pull_out():
+func pull_out() -> void:
 	can_shoot = false
 	Anims.play('pull_out')
-func put_away():
+func put_away() -> void:
 	can_shoot = false
 
 
