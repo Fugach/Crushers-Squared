@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 	selector.global_position = lerp(
 		selector.global_position,
 		ui_slots.get(current).global_position,
-		1.2
+		0.5
 	)
 
 func add_slot() -> void:

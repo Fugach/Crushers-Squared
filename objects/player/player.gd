@@ -88,7 +88,7 @@ func debug() -> void:
 		get_parent().add_child(new_box)
 	if Input.is_action_just_pressed("spawn_PISTOL"):
 		var new_weapon : Node2D = GlobalVars.PICKABLE_WEAPON.instantiate()
-		new_weapon.type = GlobalVars.Weapons.PISTOL
+		new_weapon.type = GlobalVars.Weapons.ROCKET_LAUNCHER
 		new_weapon.global_position = get_global_mouse_position()
 		get_parent().add_child(new_weapon)
 	
@@ -258,12 +258,13 @@ func use_weapon() -> void:
 		current_weapon.shoot()
 
 func push(pwr, dir) -> void:
-	if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
-		velocity += pwr * Vector2(-1, -1) / 2
-	elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
-		velocity += pwr * Vector2(1, -1) / 2
-	else:
-		velocity += pwr * dir / 2
+	velocity += pwr * dir
+	#if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
+	#	velocity += pwr * Vector2(-1, -1) / 2
+	#elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
+	#	velocity += pwr * Vector2(1, -1) / 2
+	#else:
+	#	velocity += pwr * dir / 2
 
 func damage(amount, type) -> void:
 	if $damage_cooldown.is_stopped():
@@ -285,13 +286,6 @@ func _input(event: InputEvent) -> void:
 		is_falling_fast = true
 		velocity.x = 0
 		$slam.emitting = true
-	# херня
-	#if text.is_valid_int():
-	#	var num : int = int(text)
-	#	if num <= 9 and num > 0 and num <= len(inventory) and num != (Slots.current + 1):
-	#		switch_to(num % (len(inventory) + 1) - 1)
-	
-	# вот это нормас
 	if event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var event_as_key := event as InputEventKey
 		var key := event_as_key.physical_keycode
@@ -306,7 +300,6 @@ func _input(event: InputEvent) -> void:
 			# а почему бы и нет???
 			index = key - KEY_KP_1
 		if index >= 0 and index < len(inventory) and index != Slots.current:
-			print(index, ' | ', len(inventory))
 			switch_to(index)
 	if Input.is_action_just_pressed("drop"):
 		var item : Node2D = inventory[Slots.current]
@@ -318,10 +311,14 @@ func _input(event: InputEvent) -> void:
 			Slots.update()
 			switch_to(Slots.current)
 			var result : RigidBody2D = GlobalVars.PICKABLE_WEAPON.instantiate()
-			result.weapon = item.my_name.to_upper()
+			result.type = item.type
 			item.queue_free()
 			result.global_position = global_position + Vector2(sign(global_position.x - get_global_mouse_position().x) * -10, -5)
-			result.apply_force(10000 * Vector2(1, 1) * Vector2(sign(global_position.x - get_global_mouse_position().x), 1))
+			var dir : Vector2 = (get_global_mouse_position() - result.global_position).normalized()
+			result.apply_central_force(20000 * dir)
+			var rotat = randf_range(-1.0, 1.0) * 10000
+			result.apply_torque(rotat)
+			print(rotat)
 			get_parent().add_child(result)
 func switch_to(slot : int) -> void:
 	RightHand.reparent(self)

@@ -32,7 +32,6 @@ func _ready() -> void:
 	if type in weapons.keys() and\
 	   type in textures.keys() and\
 	   type in collisions.keys():
-		print(type)
 		Sprite.animation = textures.get(type)
 		collisions.get(type).disabled = false
 	else:

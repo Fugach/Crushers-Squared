@@ -1,14 +1,12 @@
 extends RigidBody2D
 
-@onready var player = GlobalVars.player
+@onready var player : CharacterBody2D = GlobalVars.player
 var is_touching_cursor : bool = false
-var is_grabbed : bool = false
 var max_hp : int = 25
-var hp : int = 0
-var penetrable : bool = false
+var hp : int = max_hp
+var penetrable : bool = true
 
 func _ready() -> void:
-	hp = max_hp
 	update()
 
 func push(pwr, dir):
