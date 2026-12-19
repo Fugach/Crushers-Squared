@@ -24,9 +24,13 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("test1"):
 		add_slot()
-	selector.global_position = ui_slots.get(current).global_position
+	selector.global_position = lerp(
+		selector.global_position,
+		ui_slots.get(current).global_position,
+		1.2
+	)
 
 func add_slot() -> void:
 	if len(ui_slots) > 8:

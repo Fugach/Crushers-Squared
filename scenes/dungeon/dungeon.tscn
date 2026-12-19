@@ -1565,27 +1565,34 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("30_smyus")
 
 [node name="QuickVolume" type="Control" parent="UI/HUD" unique_id=1698083041]
-visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_left = 326.0
-offset_top = 35.0
-offset_right = 326.0
-offset_bottom = 35.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
 script = ExtResource("31_ca80p")
 
 [node name="Bg" type="AnimatedSprite2D" parent="UI/HUD/QuickVolume" unique_id=1541534794]
 sprite_frames = SubResource("SpriteFrames_0n3wm")
 frame_progress = 0.97395766
 
-[node name="Progress" type="TextureProgressBar" parent="UI/HUD/QuickVolume" unique_id=861679169]
-layout_mode = 0
+[node name="Progress" type="TextureProgressBar" parent="UI/HUD/QuickVolume/Bg" unique_id=861679169]
 offset_left = -48.0
 offset_top = -44.0
 offset_right = 52.0
 offset_bottom = 20.0
 value = 100.0
 texture_progress = ExtResource("35_hs8cp")
+
+[node name="Percent" type="Label" parent="UI/HUD/QuickVolume/Bg" unique_id=1351750090]
+offset_left = -20.0
+offset_top = 21.0
+offset_right = 26.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("37_barkg")
+theme_override_font_sizes/font_size = 8
+text = "100 %"
+horizontal_alignment = 1
 
 [node name="Display_timer" type="Timer" parent="UI/HUD/QuickVolume" unique_id=92288376]
 one_shot = true
@@ -1596,17 +1603,6 @@ stream = ExtResource("36_evusv")
 [node name="Cooldown" type="Timer" parent="UI/HUD/QuickVolume" unique_id=976853337]
 wait_time = 0.025
 one_shot = true
-
-[node name="Percent" type="Label" parent="UI/HUD/QuickVolume" unique_id=1351750090]
-layout_mode = 0
-offset_left = -20.0
-offset_top = 21.0
-offset_right = 26.0
-offset_bottom = 44.0
-theme_override_fonts/font = ExtResource("37_barkg")
-theme_override_font_sizes/font_size = 8
-text = "100 %"
-horizontal_alignment = 1
 
 [node name="lost" type="AudioStreamPlayer2D" parent="UI/HUD" unique_id=1446167603]
 stream = ExtResource("37_8ytwx")
@@ -1813,8 +1809,6 @@ mouse_filter = 2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Pause" unique_id=496117258]
 libraries/ = SubResource("AnimationLibrary_1u8w0")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=1753892694]
 
 [node name="Table" type="Sprite2D" parent="." unique_id=1000341196]
 visible = false

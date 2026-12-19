@@ -6,16 +6,15 @@ class_name Bullet
 @onready var Ricoshet: AudioStreamPlayer2D = $Ricoshet
 
 var damage_amount : int = 0
-var my_owner
-var blacklist = []
-var SPEED = 4000
+var my_owner : Node2D
+var blacklist : Array[Node2D] = []
 
 func _ready() -> void:
 	name = 'Bullet' + str(get_instance_id())
 	blacklist.append(my_owner)
 
 func _physics_process(_delta: float) -> void:
-	for i in range(0, 5):
+	for i in range(5):
 		Raycast.force_raycast_update()
 		if Raycast.is_colliding():
 			var body = Raycast.get_collider()
@@ -27,14 +26,8 @@ func _physics_process(_delta: float) -> void:
 		Raycast.target_position.x = 1000 * i
 	
 	if Raycast.is_colliding() == false:
-		print('hi')
-		#Line.width = 2.0
 		Line.set_point_position(1, Raycast.target_position)
 		kill()
-	#if flying:
-		#Line.set_point_position(1, Raycast.target_position)
-		#if abs(Line.get_point_position(1).x - Line.get_point_position(0).x) > 200:
-			#Line.set_point_position(0, Line.get_point_position(0) + Vector2.RIGHT * SPEED * delta)
 
 func hit(body):
 	Line.set_point_position(1, Line.to_local(Raycast.get_collision_point()))

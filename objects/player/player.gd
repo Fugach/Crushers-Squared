@@ -45,8 +45,6 @@ func _ready() -> void:
 		is_debugging = true
 	GlobalVars.player = self
 	GlobalVars.main_node = get_parent()
-	Slots.add_slot()
-	Slots.add_slot()
 
 func _physics_process(delta: float) -> void:
 	var previous_velocity : Vector2 = velocity
@@ -278,22 +276,38 @@ func damage(amount, type) -> void:
 			GlobalVars.main_node.death()
 
 func _input(event: InputEvent) -> void:
-	var text = event.as_text()
 	if Input.is_action_just_pressed("slam") and not is_on_floor() and\
-	not Input.is_action_just_pressed("jump") and\
-	(state == PlayerState.IDLE or state == PlayerState.SLIDING):
+			not Input.is_action_just_pressed("jump") and\
+			(state == PlayerState.IDLE or state == PlayerState.SLIDING):
 		state = PlayerState.SLAMMING
 		rotation = 0.0
 		velocity.y = 750
 		is_falling_fast = true
 		velocity.x = 0
 		$slam.emitting = true
+	# херня
+	#if text.is_valid_int():
+	#	var num : int = int(text)
+	#	if num <= 9 and num > 0 and num <= len(inventory) and num != (Slots.current + 1):
+	#		switch_to(num % (len(inventory) + 1) - 1)
 	
-	if text.is_valid_int():
-		var num : int = int(text)
-		if num <= 9 and num > 0 and num <= len(inventory) and num != (Slots.current + 1):
-			switch_to(num % (len(inventory) + 1) - 1)
-	
+	# вот это нормас
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		var event_as_key := event as InputEventKey
+		var key := event_as_key.physical_keycode
+		var index : int = -1
+		if key >= KEY_1 and key <= KEY_9:
+			# математика клавиш
+			# 50 (KEY_2) - 49 (KEY_1) == 1
+			# inventory[1] = что-то
+			index = key - KEY_1
+		elif key >= KEY_KP_1 and key <= KEY_KP_9:
+			# аналогчино, только для нампада.
+			# а почему бы и нет???
+			index = key - KEY_KP_1
+		if index >= 0 and index < len(inventory) and index != Slots.current:
+			print(index, ' | ', len(inventory))
+			switch_to(index)
 	if Input.is_action_just_pressed("drop"):
 		var item : Node2D = inventory[Slots.current]
 		if item != null:
