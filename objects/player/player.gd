@@ -258,13 +258,12 @@ func use_weapon() -> void:
 		current_weapon.shoot()
 
 func push(pwr, dir) -> void:
-	velocity += pwr * dir
-	#if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
-	#	velocity += pwr * Vector2(-1, -1) / 2
-	#elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
-	#	velocity += pwr * Vector2(1, -1) / 2
-	#else:
-	#	velocity += pwr * dir / 2
+	if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
+		velocity += pwr * Vector2(-1, -1) / 2
+	elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
+		velocity += pwr * Vector2(1, -1) / 2
+	else:
+		velocity += pwr * dir
 
 func damage(amount, type) -> void:
 	if $damage_cooldown.is_stopped():

@@ -9,9 +9,6 @@ var penetrable : bool = true
 func _ready() -> void:
 	update()
 
-func push(pwr, dir):
-	linear_velocity += dir * pwr
-
 func _on_area_2d_mouse_entered() -> void:
 	is_touching_cursor = true
 func _on_area_2d_mouse_exited() -> void:
