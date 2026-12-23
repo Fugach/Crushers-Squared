@@ -80,7 +80,8 @@ func _process(_delta: float) -> void:
 
 func debug() -> void:
 	if Input.is_action_just_pressed("test1"):
-		set_stat('MONEY', stats['MONEY'] + 1)
+		Slots.add_slot()
+		#set_stat('MONEY', stats['MONEY'] + 1)
 	if Input.is_action_just_pressed('spawn_ENEMY'):
 		var new_enemy : Node2D  = Debug.ENEMY.instantiate()
 		new_enemy.global_position = get_global_mouse_position()
@@ -435,11 +436,5 @@ func _on_slide_coyote_timeout() -> void:
 	$Sprite.rotation = 0
 
 func _on_interaction_area_entered(body) -> void:
-	if body.has_method("pick_up") and not is_picking_up_weapon and inventory.values().has(null):
-		is_picking_up_weapon = true
+	if body.has_method("pick_up") and inventory.values().has(null):
 		body.pick_up(self)
-		set_deferred("is_picking_up_weapon", false)
-
-
-func _on_interaction_area_2d_body_exited(body: Node2D) -> void:
-	pass

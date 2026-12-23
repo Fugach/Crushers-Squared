@@ -68,7 +68,7 @@ visible = false
 polygon = PackedVector2Array(-3, -3, 4, -3, 4, 1, -2, 1, -2, 3, -3, 3)
 
 [node name="SpawnCooldown" type="Timer" parent="." unique_id=2025854813]
-wait_time = 0.5
+wait_time = 0.1
 one_shot = true
 
 [connection signal="timeout" from="SpawnCooldown" to="." method="_on_spawn_cooldown_timeout"]
