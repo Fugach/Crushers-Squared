@@ -43,7 +43,7 @@ animations = [{
 
 [node name="PickableWeapon" type="RigidBody2D" unique_id=1742118944]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 3
 can_sleep = false
 script = ExtResource("1_ymmnh")
 

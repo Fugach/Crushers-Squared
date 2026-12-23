@@ -8,9 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://b3nvrfnmoup83" path="res://assets/textures/HUD/hp_bar/hp_overlay.png" id="5_jd28s"]
 [ext_resource type="Texture2D" uid="uid://d0ssfxit4xgte" path="res://assets/textures/HUD/hp_bar/hp_bar.png" id="6_tyweh"]
 [ext_resource type="FontFile" uid="uid://cjytqbpalpudt" path="res://assets/fonts/Tall.ttf" id="7_trir8"]
-[ext_resource type="AudioStream" uid="uid://r0hr5q2kouw7" path="res://assets/sounds/elevator/bilep.wav" id="8_s3ugp"]
 [ext_resource type="Script" uid="uid://jokwl8y6beww" path="res://scripts/slots.gd" id="9_02bsg"]
-[ext_resource type="PackedScene" uid="uid://c3qxg2ahr7shg" path="res://objects/slot.tscn" id="10_xpslj"]
+[ext_resource type="Texture2D" uid="uid://d0lihokvpkx2s" path="res://assets/textures/HUD/slots/empty.png" id="10_s3ugp"]
 [ext_resource type="Texture2D" uid="uid://jy5ugiej6ajn" path="res://assets/textures/HUD/slots/current.png" id="11_b7s7t"]
 [ext_resource type="AudioStream" uid="uid://bgnc62heiaiq5" path="res://assets/sounds/ui/blip/blipSelect.wav" id="12_1avkj"]
 [ext_resource type="Texture2D" uid="uid://c4upfn1eecrgn" path="res://assets/textures/UI/table/table.png" id="13_mtil8"]
@@ -39,20 +38,23 @@
 [ext_resource type="FontFile" uid="uid://o5jco35hc1te" path="res://assets/fonts/Blocky.ttf" id="36_x4dyy"]
 [ext_resource type="AudioStream" uid="uid://qwcl0hllj2ng" path="res://assets/sounds/lost.ogg" id="37_an8x3"]
 [ext_resource type="Texture2D" uid="uid://bqbmvf2c61nyu" path="res://assets/textures/HUD/ammo/bag.png" id="38_u6ap2"]
+[ext_resource type="Texture2D" uid="uid://dp4r534kboek3" path="res://assets/textures/HUD/fantiki.png" id="39_trir8"]
 [ext_resource type="FontFile" uid="uid://bmqgkldwr7tqm" path="res://assets/fonts/LCD.ttf" id="39_xiy64"]
+[ext_resource type="Script" uid="uid://bim328jq0h2y3" path="res://scripts/restartUI.gd" id="40_02bsg"]
 [ext_resource type="Script" uid="uid://dxet2vmqwq67g" path="res://scripts/camera.gd" id="41_y51fx"]
 [ext_resource type="AudioStream" uid="uid://dg2jbkv8gr5ji" path="res://assets/sounds/unsorted/rotation.ogg" id="42_rqfj8"]
 [ext_resource type="Texture2D" uid="uid://cskyoqckiu85p" path="res://assets/textures/tiles/outside.png" id="43_rqfj8"]
-[ext_resource type="PackedScene" uid="uid://cuhh1525nl30u" path="res://objects/ladder/ladder.tscn" id="44_jd28s"]
 [ext_resource type="Shader" uid="uid://bjhc1gedcfchq" path="res://assets/shaders/my_own_first_shader.gdshader" id="45_trir8"]
 [ext_resource type="Texture2D" uid="uid://b2tvfl8cqi60j" path="res://assets/textures/babax.png" id="46_s3ugp"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ge4h8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xpslj"]
 shader = ExtResource("4_rqfj8")
 shader_parameter/red = 1.0
 shader_parameter/green = 1.0
 shader_parameter/blue = 1.0
 shader_parameter/alpha = 1.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_b7s7t"]
 
 [sub_resource type="Animation" id="Animation_kq58d"]
 resource_name = "RESET"
@@ -241,7 +243,7 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.84313726)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_aclm8"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1avkj"]
 _data = {
 &"RESET": SubResource("Animation_kq58d"),
 &"paper_hide": SubResource("Animation_k1udn"),
@@ -250,14 +252,14 @@ _data = {
 &"speed_up": SubResource("Animation_qsp4k")
 }
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_5kip4"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mtil8"]
 streams_count = 4
 stream_0/stream = ExtResource("21_1d73u")
 stream_1/stream = ExtResource("22_t1m35")
 stream_2/stream = ExtResource("23_f2kqk")
 stream_3/stream = ExtResource("24_sfxjv")
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_vb0ss"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_7xdi1"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -274,7 +276,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_udykf"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_mqgvn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -548,30 +550,40 @@ shader = ExtResource("45_trir8")
 
 [node name="Node2D" type="Node2D" unique_id=1396276512]
 
-[node name="UI" type="Control" parent="." unique_id=422224236]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1034178050]
 
-[node name="HUD" type="CanvasLayer" parent="UI" unique_id=1752815989]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=436877724]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="Control" parent="CanvasLayer/UI" unique_id=1762409015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_jlmrt")
 
-[node name="HP" type="Control" parent="UI/HUD" unique_id=40444826]
-layout_mode = 3
+[node name="HP" type="Control" parent="CanvasLayer/UI/HUD" unique_id=876716562]
 anchors_preset = 0
 offset_left = 57.0
 offset_top = 12.0
 offset_right = 97.0
 offset_bottom = 52.0
 
-[node name="Delay" type="Timer" parent="UI/HUD/HP" unique_id=1973391913]
+[node name="Delay" type="Timer" parent="CanvasLayer/UI/HUD/HP" unique_id=803902052]
 wait_time = 0.25
 
-[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/HP" unique_id=1901375820]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI/HUD/HP" unique_id=672123060]
 texture = ExtResource("2_2h5bc")
 
-[node name="HPBar_smooth" type="TextureProgressBar" parent="UI/HUD/HP" unique_id=69146592]
+[node name="HPBar_smooth" type="TextureProgressBar" parent="CanvasLayer/UI/HUD/HP" unique_id=1130047358]
 layout_mode = 0
 offset_left = -55.0
 offset_top = -10.0
@@ -582,8 +594,8 @@ texture_progress_offset = Vector2(3, 3)
 tint_over = Color(0.9234164, 0.9234164, 0.9234164, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="HPBar" type="TextureProgressBar" parent="UI/HUD/HP" unique_id=1561660377]
-material = SubResource("ShaderMaterial_ge4h8")
+[node name="HPBar" type="TextureProgressBar" parent="CanvasLayer/UI/HUD/HP" unique_id=749907379]
+material = SubResource("ShaderMaterial_xpslj")
 layout_mode = 0
 offset_left = -55.0
 offset_top = -10.0
@@ -594,7 +606,7 @@ texture_progress = ExtResource("6_tyweh")
 texture_progress_offset = Vector2(3, 3)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="UI/HUD/HP" unique_id=1093031181]
+[node name="Label" type="Label" parent="CanvasLayer/UI/HUD/HP" unique_id=1163961027]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -616,50 +628,47 @@ text = "0"
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Console" type="RichTextLabel" parent="UI/HUD" unique_id=334072247]
-modulate = Color(6.840123, 6.840123, 6.840123, 0)
-offset_right = 1280.0
-offset_bottom = 720.0
-scale = Vector2(0.5, 0.5)
-theme_override_colors/default_color = Color(0.4609375, 0.25970104, 0.05041504, 1)
-theme_override_colors/selection_color = Color(0.18275288, 0.088113904, 0, 0.56078434)
-text = "                         -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-                                      РРРРРРР    ЕЕЕЕЕЕЕЕ   ЗЗЗЗЗЗ       УУ       УУ        ЛЛЛЛЛЛЛ       ЬЬ                 ТТТТТТТТТТ       АААААА      ТТТТТТТТТТ   ЫЫ                   ЫЫ          
-                                       РР           Р  ЕЕ                         ЗЗ   УУ       УУ       ЛЛ        ЛЛ       ЬЬ                        ТТ            АА         АА           ТТ         ЫЫ                  ЫЫ      
-                                        РРРРРРР    ЕЕЕЕЕЕЕ      ЗЗЗЗЗ          УУУУУУ        ЛЛ        ЛЛ      ЬЬЬЬЬЬЬ           ТТ            АААААААА          ТТ         ЫЫЫЫЫЫ      ЫЫ      
-                                         РР               ЕЕ                         ЗЗ              УУ        ЛЛ        ЛЛ     ЬЬ         ЬЬ      ТТ            АА         АА         ТТ         ЫЫ         ЫЫ   ЫЫ           
-                                           РР              ЕЕЕЕЕЕЕЕ   ЗЗЗЗЗЗ       УУУУУУ      ЛЛЛ         ЛЛ    ЬЬЬЬЬЬЬ        ТТ           АА         АА        ТТ         ЫЫЫЫЫЫ      ЫЫ          
-                         ------------------------------------------------------------------------------------------------------------------------------------------------------------------------"
-scroll_active = false
-scroll_following = true
-scroll_following_visible_characters = true
-shortcut_keys_enabled = false
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="UI/HUD/Console" unique_id=1369576934]
-stream = ExtResource("8_s3ugp")
-
-[node name="Slots" type="Control" parent="UI/HUD" unique_id=854823408]
-layout_mode = 3
-anchors_preset = 0
+[node name="Slots" type="Control" parent="CanvasLayer/UI/HUD" unique_id=720134161]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
 script = ExtResource("9_02bsg")
 
-[node name="0" parent="UI/HUD/Slots" unique_id=803647498 instance=ExtResource("10_xpslj")]
-position = Vector2(12, 12)
+[node name="BoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/HUD/Slots" unique_id=227872175]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 22.000004
+grow_horizontal = 2
+pivot_offset = Vector2(9, 9)
+alignment = 1
 
-[node name="Current" type="Sprite2D" parent="UI/HUD/Slots" unique_id=780474277]
-position = Vector2(12, 12)
+[node name="0" type="TextureButton" parent="CanvasLayer/UI/HUD/Slots/BoxContainer" unique_id=2094306590]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_b7s7t")
+texture_normal = ExtResource("10_s3ugp")
+
+[node name="Current" type="Sprite2D" parent="CanvasLayer/UI/HUD/Slots" unique_id=1315287903]
+position = Vector2(-9, -9)
 texture = ExtResource("11_b7s7t")
+offset = Vector2(9, 9)
 
-[node name="empty" type="AudioStreamPlayer2D" parent="UI/HUD/Slots" unique_id=2019756251]
+[node name="empty" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Slots" unique_id=396882580]
 stream = ExtResource("12_1avkj")
 volume_db = -15.0
 
-[node name="Table" type="Control" parent="UI/HUD" unique_id=1404690586]
+[node name="Table" type="Control" parent="CanvasLayer/UI/HUD" unique_id=773924956]
 visible = false
-layout_mode = 3
 anchors_preset = 0
 
-[node name="bg" type="ColorRect" parent="UI/HUD/Table" unique_id=340452783]
+[node name="bg" type="ColorRect" parent="CanvasLayer/UI/HUD/Table" unique_id=797812579]
 layout_mode = 0
 offset_left = -20.0
 offset_top = -20.0
@@ -668,11 +677,11 @@ offset_bottom = 380.0
 color = Color(0.043137256, 0.043137256, 0.047058824, 0.99607843)
 metadata/_edit_use_anchors_ = true
 
-[node name="table" type="Sprite2D" parent="UI/HUD/Table" unique_id=2083570444]
+[node name="table" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=15192108]
 position = Vector2(320, 180)
 texture = ExtResource("13_mtil8")
 
-[node name="Title" type="Label" parent="UI/HUD/Table/table" unique_id=722029382]
+[node name="Title" type="Label" parent="CanvasLayer/UI/HUD/Table/table" unique_id=28183540]
 offset_left = 61.0
 offset_top = -55.0
 offset_right = 205.0
@@ -681,11 +690,11 @@ theme_override_font_sizes/font_size = 5
 text = "Выберите улучшение"
 horizontal_alignment = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="UI/HUD/Table/table" unique_id=1650950974]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table/table" unique_id=164160372]
 position = Vector2(192, -52)
 texture = ExtResource("14_7xdi1")
 
-[node name="TextureButton" type="TextureButton" parent="UI/HUD/Table/table" unique_id=1523137533]
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer/UI/HUD/Table/table" unique_id=331827400]
 offset_left = 196.0
 offset_top = -54.0
 offset_right = 206.0
@@ -695,31 +704,31 @@ texture_pressed = ExtResource("16_77s0i")
 texture_hover = ExtResource("16_77s0i")
 texture_focused = ExtResource("15_mqgvn")
 
-[node name="printed" type="Sprite2D" parent="UI/HUD/Table" unique_id=1158768527]
+[node name="printed" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=551467619]
 position = Vector2(200, 150)
 texture = ExtResource("17_7l4gk")
 region_enabled = true
 region_rect = Rect2(330, 181, 122, 122)
 
-[node name="papers" type="Sprite2D" parent="UI/HUD/Table" unique_id=600064315]
+[node name="papers" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=1068160484]
 position = Vector2(205, 106)
 texture = ExtResource("17_7l4gk")
 region_enabled = true
 region_rect = Rect2(313, 18, 141, 133)
 
-[node name="blank_paper" type="Sprite2D" parent="UI/HUD/Table" unique_id=995879059]
+[node name="blank_paper" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=1875840208]
 position = Vector2(206, 107)
 texture = ExtResource("17_7l4gk")
 region_enabled = true
 region_rect = Rect2(128, 0, 130, 77)
 
-[node name="printer_top" type="Sprite2D" parent="UI/HUD/Table" unique_id=1051978736]
+[node name="printer_top" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=1215541170]
 position = Vector2(202, 188)
 texture = ExtResource("18_aonyj")
 region_enabled = true
 region_rect = Rect2(126, 138, 153, 100)
 
-[node name="black_bg" type="Sprite2D" parent="UI/HUD/Table" unique_id=1936045423]
+[node name="black_bg" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=1932775667]
 self_modulate = Color(1, 1, 1, 0)
 position = Vector2(320.23206, 180.06749)
 rotation = -3.1415925
@@ -728,11 +737,11 @@ texture = ExtResource("2_2h5bc")
 region_enabled = true
 region_rect = Rect2(107, 3, 4, 4)
 
-[node name="animations" type="AnimationPlayer" parent="UI/HUD/Table" unique_id=1487586483]
+[node name="animations" type="AnimationPlayer" parent="CanvasLayer/UI/HUD/Table" unique_id=1074861165]
 root_node = NodePath("../..")
-libraries/ = SubResource("AnimationLibrary_aclm8")
+libraries/ = SubResource("AnimationLibrary_1avkj")
 
-[node name="lmb_tip" type="Sprite2D" parent="UI/HUD/Table" unique_id=2079244539]
+[node name="lmb_tip" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=2032996104]
 self_modulate = Color(1, 1, 1, 0)
 position = Vector2(399, 172)
 scale = Vector2(2, 2)
@@ -740,13 +749,13 @@ texture = ExtResource("19_ygbhq")
 region_enabled = true
 region_rect = Rect2(16, 1, 10, 14)
 
-[node name="close" type="AudioStreamPlayer2D" parent="UI/HUD/Table" unique_id=95734031]
+[node name="close" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Table" unique_id=589833666]
 stream = ExtResource("20_1o557")
 
-[node name="paper_sfx" type="AudioStreamPlayer2D" parent="UI/HUD/Table" unique_id=2055853592]
-stream = SubResource("AudioStreamRandomizer_5kip4")
+[node name="paper_sfx" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Table" unique_id=1910003507]
+stream = SubResource("AudioStreamRandomizer_mtil8")
 
-[node name="paper_button" type="TextureButton" parent="UI/HUD/Table" unique_id=837402526]
+[node name="paper_button" type="TextureButton" parent="CanvasLayer/UI/HUD/Table" unique_id=415867669]
 layout_mode = 0
 offset_left = 536.0
 offset_top = 261.0
@@ -757,7 +766,7 @@ texture_pressed = ExtResource("25_uvgcf")
 texture_hover = ExtResource("25_uvgcf")
 texture_focused = ExtResource("25_uvgcf")
 
-[node name="Upgrade1" type="Button" parent="UI/HUD/Table" unique_id=4088076]
+[node name="Upgrade1" type="Button" parent="CanvasLayer/UI/HUD/Table" unique_id=198169991]
 layout_mode = 0
 offset_left = 383.0
 offset_top = 135.0
@@ -767,11 +776,11 @@ theme_override_font_sizes/font_size = 5
 autowrap_mode = 3
 autowrap_trim_flags = 0
 
-[node name="choose" type="AudioStreamPlayer2D" parent="UI/HUD/Table/Upgrade1" unique_id=825268237]
+[node name="choose" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Table/Upgrade1" unique_id=946454148]
 position = Vector2(-383, -135)
 stream = ExtResource("26_r4tom")
 
-[node name="Upgrade2" type="Button" parent="UI/HUD/Table" unique_id=2109266004]
+[node name="Upgrade2" type="Button" parent="CanvasLayer/UI/HUD/Table" unique_id=1216263362]
 layout_mode = 0
 offset_left = 430.0
 offset_top = 135.0
@@ -781,11 +790,11 @@ theme_override_font_sizes/font_size = 5
 autowrap_mode = 3
 autowrap_trim_flags = 0
 
-[node name="choose" type="AudioStreamPlayer2D" parent="UI/HUD/Table/Upgrade2" unique_id=1746268049]
+[node name="choose" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Table/Upgrade2" unique_id=273620899]
 position = Vector2(-383, -135)
 stream = ExtResource("27_nbbi5")
 
-[node name="Upgrade3" type="Button" parent="UI/HUD/Table" unique_id=805356357]
+[node name="Upgrade3" type="Button" parent="CanvasLayer/UI/HUD/Table" unique_id=988376310]
 layout_mode = 0
 offset_left = 477.0
 offset_top = 135.0
@@ -795,29 +804,27 @@ theme_override_font_sizes/font_size = 5
 autowrap_mode = 3
 autowrap_trim_flags = 0
 
-[node name="choose" type="AudioStreamPlayer2D" parent="UI/HUD/Table/Upgrade3" unique_id=1328099587]
+[node name="choose" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/Table/Upgrade3" unique_id=1754236054]
 position = Vector2(-383, -135)
 stream = ExtResource("28_akttu")
 
-[node name="paper" type="Sprite2D" parent="UI/HUD/Table" unique_id=1704096404]
+[node name="paper" type="Sprite2D" parent="CanvasLayer/UI/HUD/Table" unique_id=574902050]
 position = Vector2(320, 560)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("29_r1w50")
 
-[node name="QuickVolume" type="Control" parent="UI/HUD" unique_id=214959248]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 326.0
-offset_top = 35.0
-offset_right = 326.0
-offset_bottom = 35.0
+[node name="QuickVolume" type="Control" parent="CanvasLayer/UI/HUD" unique_id=1584231698]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
 script = ExtResource("30_6ghxw")
 
-[node name="Bg" type="AnimatedSprite2D" parent="UI/HUD/QuickVolume" unique_id=558752822]
-sprite_frames = SubResource("SpriteFrames_vb0ss")
+[node name="Bg" type="AnimatedSprite2D" parent="CanvasLayer/UI/HUD/QuickVolume" unique_id=1195020100]
+sprite_frames = SubResource("SpriteFrames_7xdi1")
 
-[node name="Progress" type="TextureProgressBar" parent="UI/HUD/QuickVolume" unique_id=1380498061]
-layout_mode = 0
+[node name="Progress" type="TextureProgressBar" parent="CanvasLayer/UI/HUD/QuickVolume/Bg" unique_id=841869652]
 offset_left = -48.0
 offset_top = -44.0
 offset_right = 52.0
@@ -825,18 +832,7 @@ offset_bottom = 20.0
 value = 100.0
 texture_progress = ExtResource("34_8anak")
 
-[node name="Display_timer" type="Timer" parent="UI/HUD/QuickVolume" unique_id=1633798799]
-one_shot = true
-
-[node name="Blip" type="AudioStreamPlayer2D" parent="UI/HUD/QuickVolume" unique_id=1071208409]
-stream = ExtResource("35_x40kx")
-
-[node name="Cooldown" type="Timer" parent="UI/HUD/QuickVolume" unique_id=506657124]
-wait_time = 0.025
-one_shot = true
-
-[node name="Percent" type="Label" parent="UI/HUD/QuickVolume" unique_id=1402675105]
-layout_mode = 0
+[node name="Percent" type="Label" parent="CanvasLayer/UI/HUD/QuickVolume/Bg" unique_id=906582234]
 offset_left = -20.0
 offset_top = 21.0
 offset_right = 26.0
@@ -846,37 +842,82 @@ theme_override_font_sizes/font_size = 8
 text = "100 %"
 horizontal_alignment = 1
 
-[node name="lost" type="AudioStreamPlayer2D" parent="UI/HUD" unique_id=1759103263]
+[node name="Display_timer" type="Timer" parent="CanvasLayer/UI/HUD/QuickVolume" unique_id=1298936563]
+one_shot = true
+
+[node name="Blip" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD/QuickVolume" unique_id=1827185782]
+stream = ExtResource("35_x40kx")
+
+[node name="Cooldown" type="Timer" parent="CanvasLayer/UI/HUD/QuickVolume" unique_id=1684387287]
+wait_time = 0.025
+one_shot = true
+
+[node name="lost" type="AudioStreamPlayer2D" parent="CanvasLayer/UI/HUD" unique_id=1476703381]
 stream = ExtResource("37_an8x3")
 max_distance = 357357.0
 bus = &"Atmosphere"
 
-[node name="Ammo" type="Control" parent="UI/HUD" unique_id=701837948]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 640.0
-offset_top = 360.0
-offset_right = 640.0
-offset_bottom = 360.0
+[node name="Ammo" type="Control" parent="CanvasLayer/UI/HUD" unique_id=1662827760]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="UI/HUD/Ammo" unique_id=1042834672]
-position = Vector2(-41, -37)
-sprite_frames = SubResource("SpriteFrames_udykf")
+[node name="Bag" type="AnimatedSprite2D" parent="CanvasLayer/UI/HUD/Ammo" unique_id=367294876]
+position = Vector2(-45, -15)
+sprite_frames = SubResource("SpriteFrames_mqgvn")
 animation = &"empty"
 
-[node name="Label" type="Label" parent="UI/HUD/Ammo" unique_id=1951667368]
-layout_mode = 0
-offset_left = -67.0
-offset_top = -21.0
-offset_right = -34.0
-offset_bottom = -13.0
+[node name="Label" type="Label" parent="CanvasLayer/UI/HUD/Ammo/Bag" unique_id=1668604382]
+offset_left = -26.0
+offset_top = -12.0
+offset_right = 7.0
+offset_bottom = -4.0
 theme_override_fonts/font = ExtResource("39_xiy64")
 theme_override_font_sizes/font_size = 8
 text = "99:99"
 
-[node name="Ladder" parent="." unique_id=1724701126 instance=ExtResource("44_jd28s")]
-position = Vector2(-91, 48)
-points = PackedVector2Array(0, 0, 0, -200)
+[node name="ShakeTimer" type="Timer" parent="CanvasLayer/UI/HUD" unique_id=2015247972]
+
+[node name="Fantiki" type="Control" parent="CanvasLayer/UI/HUD" unique_id=314136379]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/UI/HUD/Fantiki" unique_id=557340514]
+position = Vector2(128, 11)
+texture = ExtResource("39_trir8")
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/HUD/Fantiki" unique_id=102195975]
+layout_mode = 0
+offset_left = 149.0
+offset_top = 1.0
+offset_right = 209.0
+offset_bottom = 24.0
+vertical_alignment = 1
+
+[node name="Restart" type="Control" parent="CanvasLayer/UI" unique_id=300597310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("40_02bsg")
+
+[node name="Pause" type="Control" parent="CanvasLayer/UI" unique_id=243945412]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1739594941]
 position = Vector2(320, 180)
@@ -904,10 +945,11 @@ material = SubResource("ShaderMaterial_kjcs7")
 position = Vector2(-236, -50)
 texture = ExtResource("46_s3ugp")
 
-[connection signal="timeout" from="UI/HUD/HP/Delay" to="UI/HUD" method="_on_timer_timeout"]
-[connection signal="value_changed" from="UI/HUD/HP/HPBar" to="UI/HUD" method="_on_hp_bar_value_changed"]
-[connection signal="mouse_entered" from="UI/HUD/Table/Upgrade1" to="UI/HUD" method="_on_upgrade_1_mouse_entered"]
-[connection signal="mouse_entered" from="UI/HUD/Table/Upgrade2" to="UI/HUD" method="_on_upgrade_2_mouse_entered"]
-[connection signal="mouse_entered" from="UI/HUD/Table/Upgrade3" to="UI/HUD" method="_on_upgrade_3_mouse_entered"]
-[connection signal="timeout" from="UI/HUD/QuickVolume/Display_timer" to="UI/HUD/QuickVolume" method="_on_display_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/UI/HUD/HP/Delay" to="CanvasLayer/UI/HUD" method="_on_timer_timeout"]
+[connection signal="value_changed" from="CanvasLayer/UI/HUD/HP/HPBar" to="CanvasLayer/UI/HUD" method="_on_hp_bar_value_changed"]
+[connection signal="mouse_entered" from="CanvasLayer/UI/HUD/Table/Upgrade1" to="CanvasLayer/UI/HUD" method="_on_upgrade_1_mouse_entered"]
+[connection signal="mouse_entered" from="CanvasLayer/UI/HUD/Table/Upgrade2" to="CanvasLayer/UI/HUD" method="_on_upgrade_2_mouse_entered"]
+[connection signal="mouse_entered" from="CanvasLayer/UI/HUD/Table/Upgrade3" to="CanvasLayer/UI/HUD" method="_on_upgrade_3_mouse_entered"]
+[connection signal="timeout" from="CanvasLayer/UI/HUD/QuickVolume/Display_timer" to="CanvasLayer/UI/HUD/QuickVolume" method="_on_display_timer_timeout"]
+[connection signal="timeout" from="CanvasLayer/UI/HUD/ShakeTimer" to="CanvasLayer/UI/HUD" method="_on_shake_timer_timeout"]
 [connection signal="timeout" from="Camera/ShakeTime" to="Camera" method="_on_shake_time_timeout"]

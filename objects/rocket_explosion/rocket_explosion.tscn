@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://cw6ghigqpq2pp"]
+
+[ext_resource type="Script" uid="uid://csxb6a73cvu84" path="res://objects/rocket_explosion/rocket_explosion.gd" id="1_jw4mk"]
+[ext_resource type="Texture2D" uid="uid://b2tvfl8cqi60j" path="res://assets/textures/babax.png" id="1_v1w4o"]
+[ext_resource type="AudioStream" uid="uid://b26pye6a58ck5" path="res://assets/sounds/rl/explosion.wav" id="2_jw4mk"]
+[ext_resource type="Texture2D" uid="uid://4u0nd6rl015b" path="res://assets/textures/2d_lights_and_shadows_neutral_point_light.webp" id="3_we8y5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vinxs"]
+radius = 29.15476
+
+[sub_resource type="Animation" id="Animation_tpb7v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../PointLight2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r2l15"]
+resource_name = "babax"
+length = 0.13333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-1.4901161e-08, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 2, 2),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.2, 1.2), Vector2(1.1, 1.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0667, 0.1333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.5882353), Color(1, 1, 1, 0.39215684), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../PointLight2D:color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 0.46666667, 1), Color(1, 1, 0, 1), Color(1, 0.043137256, 0, 0.5921569), Color(0.5745262, 0.057380155, 0, 0.35686275), Color(1, 1, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_avfpw"]
+_data = {
+&"RESET": SubResource("Animation_tpb7v"),
+&"babax": SubResource("Animation_r2l15")
+}
+
+[node name="RocketExplosion" type="Node2D" unique_id=702683093]
+script = ExtResource("1_jw4mk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1610238640]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1149548535]
+shape = SubResource("CircleShape2D_vinxs")
+
+[node name="Babax" type="Sprite2D" parent="." unique_id=455971553]
+z_index = 1
+texture = ExtResource("1_v1w4o")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1532251328]
+modulate = Color(1, 1, 1, 0.5882353)
+color = Color(1, 1, 0, 1)
+energy = 0.5
+texture = ExtResource("3_we8y5")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1239375184]
+stream = ExtResource("2_jw4mk")
+max_distance = 500.0
+bus = &"Sound"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2057047472]
+root_node = NodePath("../Babax")
+libraries/ = SubResource("AnimationLibrary_avfpw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_babax_collision_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

@@ -24,8 +24,6 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("test1"):
-		add_slot()
 	selector.global_position = lerp(
 		selector.global_position,
 		ui_slots.get(current).global_position,

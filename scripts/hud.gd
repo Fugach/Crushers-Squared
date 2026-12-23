@@ -1,11 +1,10 @@
-extends CanvasLayer
+extends Control
 
-@onready var Console : RichTextLabel = $Console
-@onready var Camera : Camera2D = $"../../Camera"
-@onready var label = $HP/Label
-@onready var Bar = $HP/HPBar
-@onready var Bar_sm = $HP/HPBar_smooth
-@onready var Delay = $HP/Delay
+@onready var Camera : Camera2D = $"../../../Camera"
+@onready var label : Label = $HP/Label
+@onready var Bar : TextureProgressBar = $HP/HPBar
+@onready var Bar_sm : TextureProgressBar  = $HP/HPBar_smooth
+@onready var Delay : Timer = $HP/Delay
 @onready var ammo: Control = $Ammo
 @onready var bag: AnimatedSprite2D = $Ammo/Bag
 
@@ -23,19 +22,22 @@ func _process(delta: float) -> void:
 	scale = Camera.scale
 	update_hpbar()
 
-#func _physics_process(delta: float) -> void:
-#	$Ammo.position += GlobalVars.player.velocity / -50
-
-func update_hpbar():
+func update_hpbar() -> void:
 	var hp = GlobalVars.player.stats['HP']
 	label.text = str(hp)
 	if Bar.value != float(hp):
 		Bar.value = lerp(Bar.value, float(hp), 0.5)
 
-func shake(time, power):
+func shake(time, power) -> void:
 	is_shaking = true
 	shake_power = power 
 	shake_timer.start(time)
+
+func update(stats : Dictionary) -> void:
+	for thing in stats:
+		match thing:
+			'MONEY':
+				$Fantiki/Label.text = 'X ' + str(GlobalVars.player.stats['MONEY'])
 
 func _on_timer_timeout() -> void:
 	while not (Bar_sm.value - 1 == Bar.value) and not (Bar_sm.value == Bar.value):
@@ -55,8 +57,8 @@ func _on_upgrade_3_mouse_entered() -> void:
 
 func _on_hp_bar_value_changed(value: float) -> void:
 	Delay.start()
-	if Bar.value <= 0:
-		Bar.value = 0
+	if value <= 0:
+		value = 0
 		label.text = "0"
 		GlobalVars.player.stats['HP'] = 0
 		get_parent().get_parent().death()

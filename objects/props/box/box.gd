@@ -14,11 +14,12 @@ func _on_area_2d_mouse_entered() -> void:
 func _on_area_2d_mouse_exited() -> void:
 	is_touching_cursor = false
 
-func damage(amount, type):
+func damage(amount : int, type : GlobalVars.DamageType) -> void:
 	hp -= amount
 	if hp > 0:
 		$soft.play()
 	else:
+		
 		$break.play()
 		$CollisionShape2D.set_deferred("disabled", true)
 		modulate.a = 0
@@ -27,7 +28,7 @@ func damage(amount, type):
 func _on_break_finished() -> void:
 	queue_free()
 
-func update():
+func update() -> void:
 	if hp > max_hp / 1.1:
 		$AnimatedSprite2D.play("normal")
 		$CollisionPolygon0.show()

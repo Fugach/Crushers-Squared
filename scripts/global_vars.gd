@@ -1,20 +1,29 @@
 extends Node
-
+# -------- ENUM'Ы --------
 enum Weapons {
 	NOTHING,
 	PISTOL,
 	SHOTGUN,
 	ROCKET_LAUNCHER,
-	FLAMETHROWER
+	FLAMETHROWER,
 }
-
+enum DamageType {
+	EXPLOSION,
+	FIRE,
+	BULLET,
+	PUNCH,
+	FALL,
+}
+# -------- УЗЛЫ --------
 var player : CharacterBody2D
 var main_node : Node2D
 
+# -------- СЦЕНЫ --------
 var PICKABLE_WEAPON : PackedScene = preload("uid://d18mm0obf3dqi")
 var ROCKET : PackedScene = preload("uid://cfex0tmkaj6q4")
 var FLAME : PackedScene = preload("uid://b031wyq3p3dvw")
 var BULLET : PackedScene = preload("uid://csr8w1qcnqlbd")
+var ROCKET_EXPLOSION : PackedScene = preload("uid://cw6ghigqpq2pp")
 
 # ---------- КУРСОРЫ ----------
 const DEFAULT = preload("uid://bemiao6fdt5rx")
@@ -35,7 +44,6 @@ const WAIT = preload("uid://c2f5luxocn7rb")
 var cleared_rooms : Dictionary = {}
 
 # ---- ШЕЙДЕРЫ -----
-#var OUTLINE = ShaderMaterial.new()
 const CRT_VULKAN = preload("uid://6a2bvi38ul1s")
 const CRT_OPEN_GL = preload("uid://dwmr157brsa3w")
 const OUTLINE = preload("uid://vkmkwb40doqg")

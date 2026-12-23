@@ -7,7 +7,8 @@ var stats : Dictionary = {
 	'MAX_WALLJUMPS' = 30,
 	'WALLJUMPS' = 3,
 	'MAX_HP' = 100,
-	'HP' = 100
+	'HP' = 100,
+	'MONEY' = 0
 }
 
 var inventory : Dictionary[int, Node2D] = {
@@ -28,8 +29,8 @@ var is_debugging : bool = false
 var is_noclipping : bool = false
 var is_picking_up_weapon : bool = false
 
-@onready var Slots : Control = $"../UI/HUD/Slots"
-@onready var HUD: CanvasLayer = $"../UI/HUD"
+@onready var Slots : Control = $"../CanvasLayer/UI/HUD/Slots"
+@onready var HUD: Control = $"../CanvasLayer/UI/HUD"
 
 @onready var FALL_PARTICLES := preload("uid://3jklnx6aump3")
 @onready var Camera : Camera2D = $"../Camera"
@@ -78,6 +79,8 @@ func _process(_delta: float) -> void:
 		debug()
 
 func debug() -> void:
+	if Input.is_action_just_pressed("test1"):
+		set_stat('MONEY', stats['MONEY'] + 1)
 	if Input.is_action_just_pressed('spawn_ENEMY'):
 		var new_enemy : Node2D  = Debug.ENEMY.instantiate()
 		new_enemy.global_position = get_global_mouse_position()
@@ -240,7 +243,7 @@ func fall() -> void:
 					body.apply_impulse(Vector2(0, -150))
 			if body.global_position.distance_to(global_position) < 25 and\
 			   body.has_method("damage"):
-				body.damage(10, 'fall')
+				body.damage(10, GlobalVars.DamageType.FALL)
 
 func use_weapon() -> void:
 	if current_weapon == null:
@@ -257,23 +260,22 @@ func use_weapon() -> void:
 	if Input.is_action_pressed('lmb'):
 		current_weapon.shoot()
 
-func push(pwr, dir) -> void:
+func push(pwr : float, dir: Vector2) -> void:
 	if Input.is_action_pressed("move_left") and not Input.is_action_pressed("move_right"):
-		velocity += pwr * Vector2(-1, -1) / 2
+		velocity += pwr * Vector2(-1, -1)
 	elif Input.is_action_pressed("move_right") and not Input.is_action_pressed("move_left"):
-		velocity += pwr * Vector2(1, -1) / 2
+		velocity += pwr * Vector2(1, -1)
 	else:
 		velocity += pwr * dir
 
-func damage(amount, type) -> void:
+func damage(amount : int, type : GlobalVars.DamageType) -> void:
 	if $damage_cooldown.is_stopped():
 		$damage_cooldown.start()
-		stats['HP'] -= amount
 		if stats['HP'] - amount > 0:
 			stats['HP'] -= amount
 		else:
 			stats['HP'] = 0
-			GlobalVars.main_node.death()
+			#death()
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("slam") and not is_on_floor() and\
@@ -424,6 +426,7 @@ func respawn() -> void:
 
 func set_stat(what : String, amount) -> void:
 	stats[what] = amount
+	HUD.update(stats)
 
 func animation_finished(anim_name: StringName) -> void:
 	last_animation = anim_name

@@ -57,6 +57,7 @@ stream_5/stream = ExtResource("8_l8oj7")
 stream_6/stream = ExtResource("9_3d76o")
 
 [node name="Box" type="RigidBody2D" unique_id=131966964]
+mass = 0.25
 script = ExtResource("1_oq5cr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1311538343]

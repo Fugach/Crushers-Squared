@@ -1,26 +1,22 @@
 extends Node2D
 
-@onready var CRT : ColorRect = $UI/Restart/CRT
-@onready var CRT_mat: ShaderMaterial = CRT.material as ShaderMaterial
-@onready var RestartUI : CanvasLayer = $UI/Restart
-@onready var PauseUI : CanvasLayer = $UI/Pause
-@onready var HUD : CanvasLayer = $UI/HUD
-@onready var HPBar : TextureProgressBar = $UI/HUD/HP/HPBar
-@onready var Table : Control = $UI/HUD/Table
+@onready var RestartUI : Control = $CanvasLayer/UI/Restart
+@onready var PauseUI : Control = $CanvasLayer/UI/Pause
+@onready var HUD : Control = $CanvasLayer/UI/HUD
+@onready var HPBar : TextureProgressBar = $CanvasLayer/UI/HUD/HP/HPBar
+@onready var Table : Control = $CanvasLayer/UI/HUD/Table
 @onready var player: CharacterBody2D = $Player
 @onready var Camera : Camera2D = $Camera
 
 const PLAYER = preload("uid://7pwfca8tanen")
 
 func _ready() -> void:
-	#GlobalVars.slots_node = get_node("/root/main/UI/HUD/Slots")
 	GlobalVars.player = player
 	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	load_config()
 	GlobalVars.main_node = self
 	player.respawn()
 	$SubViewport.use_hdr_2d = true
-	$UI/Pause/AnimationPlayer.play_backwards("appear")
 
 func load_config():
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), GlobalConfig.get_value("audio", "Master_volume_db"))

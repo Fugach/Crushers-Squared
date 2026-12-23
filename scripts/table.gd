@@ -1,12 +1,12 @@
 extends Sprite2D
 
 @onready var Tip : Sprite2D = $tip
-@onready var Table : Control = $"../UI/HUD/Table"
-@onready var Paper_button : TextureButton = $"../UI/HUD/Table/paper_button"
-@onready var Anim : AnimationPlayer = $"../UI/HUD/Table/animations"
-@onready var Upgrade1 : Button = $"../UI/HUD/Table/Upgrade1"
-@onready var Upgrade2 : Button = $"../UI/HUD/Table/Upgrade2"
-@onready var Upgrade3 : Button = $"../UI/HUD/Table/Upgrade3"
+@onready var Table : Control = $"../CanvasLayer/UI/HUD/Table"
+@onready var Paper_button : TextureButton = $"../CanvasLayer/UI/HUD/Table/paper_button"
+@onready var Anim : AnimationPlayer = $"../CanvasLayer/UI/HUD/Table/animations"
+@onready var Upgrade1 : Button = $"../CanvasLayer/UI/HUD/Table/Upgrade1"
+@onready var Upgrade2 : Button = $"../CanvasLayer/UI/HUD/Table/Upgrade2"
+@onready var Upgrade3 : Button = $"../CanvasLayer/UI/HUD/Table/Upgrade3"
 @onready var WEAPON_BOX = preload("uid://bamk8gm2akgdj")
 
 var all_upgrades = ["SPEED_UP", "JUMP_UP", "FREE_WEAPON", "WALLJUMPS_UP"]

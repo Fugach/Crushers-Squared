@@ -7,7 +7,7 @@ extends Area2D
 @onready var Inside : StaticBody2D = $Inside
 @onready var Outside: Node2D = $Outside
 @onready var Camera: Camera2D = $"../Camera"
-@onready var HUD: CanvasLayer = $"../UI/HUD"
+@onready var HUD: Control = $"../CanvasLayer/UI/HUD"
 
 func _ready() -> void:
 	$Inside.modulate.a = 0

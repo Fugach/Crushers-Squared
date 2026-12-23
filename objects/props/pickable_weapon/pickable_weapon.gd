@@ -42,7 +42,7 @@ func _physics_process(_delta: float) -> void:
 		print('bye-bye!')
 		queue_free()
 
-func push(pwr, dir) -> void:
+func push(pwr : float, dir : Vector2) -> void:
 	linear_velocity += dir * pwr
 
 func pick_up(character : Node2D) -> void:

@@ -127,7 +127,6 @@ _data = {
 script = ExtResource("1_bl5bl")
 
 [node name="ShootCooldown" type="Timer" parent="." unique_id=1693399810]
-wait_time = 1.5
 one_shot = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1986036035]

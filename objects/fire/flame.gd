@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
 const SPEED : float = 400
-var my_owner
-var blacklist = []
-@onready var area = $Area2D
+var my_owner : Node2D
+var blacklist : Array[Node2D] = []
+@onready var area  : Area2D = $Area2D
 
 func _ready() -> void:
 	blacklist.append(my_owner)
@@ -31,8 +31,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 	if $AliveTime.time_left <= 0.2 + randf_range(-0.05, 0.05):
-		var percent = $AliveTime.time_left / 0.2
-		var percent_backwards = abs($AliveTime.time_left) / 0.2
+		var percent : float = $AliveTime.time_left / 0.2
+		var percent_backwards : float = abs($AliveTime.time_left) / 0.2
 		$SpriteSmoke.self_modulate.a = percent_backwards
 		$SpriteFlame.self_modulate = Color(percent_backwards, percent_backwards, percent_backwards, percent_backwards)
 		$SpriteSmoke.self_modulate = Color(percent, percent, percent)

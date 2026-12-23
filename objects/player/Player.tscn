@@ -464,7 +464,6 @@ autoplay = true
 
 [node name="wind" type="AudioStreamPlayer2D" parent="." unique_id=2125601125]
 stream = ExtResource("4_iy4hj")
-autoplay = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=106726941]
 libraries/ = SubResource("AnimationLibrary_0dqnc")

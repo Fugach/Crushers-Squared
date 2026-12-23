@@ -38,16 +38,9 @@ func shoot():
 	var new_rocket = ROCKET.instantiate()
 	new_rocket.global_position = Spawnpoint.global_position
 	new_rocket.global_rotation = Spawnpoint.global_rotation
-	new_rocket.damage_amount = 25
+	new_rocket.damage_amount = 10
 	new_rocket.my_owner = my_owner
-	get_node("/root/main").add_child(new_rocket)
-	#$Sprite2D/Cloud.initial_velocity_max += (GlobalVars.player.velocity.x + GlobalVars.player.velocity.y) * 1.25
-	#$Sprite2D/Cloud.initial_velocity_min += (GlobalVars.player.velocity.x + GlobalVars.player.velocity.y) * 1.25
-	#$Sprite2D/Cloud.emitting = true
-	#$Sprite2D/Clouds_small.amount = randi_range(1, 3)
-	#$Sprite2D/Clouds_small.initial_velocity_max += (GlobalVars.player.velocity.x + GlobalVars.player.velocity.y) * 1.25
-	#$Sprite2D/Clouds_small.initial_velocity_min += (GlobalVars.player.velocity.x + GlobalVars.player.velocity.y) * 1.25
-	#$Sprite2D/Clouds_small.emitting = true
+	GlobalVars.main_node.add_child(new_rocket)
 
 func pull_out():
 	can_shoot = false
