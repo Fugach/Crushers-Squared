@@ -16,17 +16,17 @@ var my_owner : Node2D = null
 const type : GlobalVars.Weapons = GlobalVars.Weapons.ROCKET_LAUNCHER
 const my_cursor = GlobalVars.SPLASH
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	logic()
 
-func logic():
-	var angle = int(global_rotation_degrees) % 360
+func logic() -> void:
+	var angle : int = int(global_rotation_degrees) % 360
 	if abs(angle) < 90:
 		Sprite.scale.y = 1
 	else:
 		Sprite.scale.y = -1
 
-func shoot():
+func shoot() -> void:
 	if not can_shoot:
 		return
 	else:
@@ -35,19 +35,20 @@ func shoot():
 	Anims.play("shoot")
 	$shoot.pitch_scale = randf_range(0.8, 1.2)
 	$shoot.play()
-	var new_rocket = ROCKET.instantiate()
+	var new_rocket : Node2D = ROCKET.instantiate()
 	new_rocket.global_position = Spawnpoint.global_position
 	new_rocket.global_rotation = Spawnpoint.global_rotation
 	new_rocket.damage_amount = 10
 	new_rocket.my_owner = my_owner
 	GlobalVars.main_node.add_child(new_rocket)
 
-func pull_out():
+func pull_out() -> void:
 	can_shoot = false
 	Anims.play("pull_out")
-func put_away():
-	Anims.play("put_away")
+func put_away() -> void:
 	can_shoot = false
+	$ShootCooldown.stop()
+	Anims.play("put_away")
 
 func _on_cooldown_timeout() -> void:
 	can_shoot = true

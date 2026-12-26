@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b02miirbt1nk0" path="res://assets/textures/rocket.png" id="1_o1ycu"]
 [ext_resource type="Script" uid="uid://dvmlped4la704" path="res://objects/rocket/rocket.gd" id="1_qxf0c"]
 [ext_resource type="Texture2D" uid="uid://4w8n4a1oaxy3" path="res://assets/textures/rocket_fire/1.png" id="3_ulohn"]
-[ext_resource type="Texture2D" uid="uid://bkcv6hdmlrqs1" path="res://assets/textures/rocket_fire/5.png" id="7_5ksss"]
+[ext_resource type="Texture2D" uid="uid://bx2lojmo1oyr4" path="res://assets/textures/rocket_fire/2.png" id="4_g7oqf"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_5cysr"]
 animations = [{
@@ -12,7 +12,7 @@ animations = [{
 "texture": ExtResource("3_ulohn")
 }, {
 "duration": 1.0,
-"texture": ExtResource("7_5ksss")
+"texture": ExtResource("4_g7oqf")
 }],
 "loop": 1,
 "name": &"default",
@@ -38,7 +38,7 @@ modulate = Color(2.844042, 2.844042, 2.844042, 1)
 position = Vector2(-1, 2)
 sprite_frames = SubResource("SpriteFrames_5cysr")
 autoplay = "default"
-frame_progress = 0.19709371
+frame_progress = 0.83762383
 
 [node name="DistanceTimeout" type="Timer" parent="." unique_id=888509966]
 wait_time = 60.0

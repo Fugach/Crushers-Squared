@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp4r534kboek3"
-path="res://.godot/imported/fantiki.png-ff34ca8534dad17d5ce63b33ecce9369.ctex"
+uid="uid://dlgrdwqsc15in"
+path="res://.godot/imported/bar_menu.png-aa059e6b846af94d651840cce0d8cc48.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/HUD/fantiki.png"
-dest_files=["res://.godot/imported/fantiki.png-ff34ca8534dad17d5ce63b33ecce9369.ctex"]
+source_file="res://assets/textures/HUD/bar_menu.png"
+dest_files=["res://.godot/imported/bar_menu.png-aa059e6b846af94d651840cce0d8cc48.ctex"]
 
 [params]
 

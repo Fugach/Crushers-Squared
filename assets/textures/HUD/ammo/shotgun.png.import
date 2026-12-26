@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bfjysht0a63h3"
-path="res://.godot/imported/6.png-8bedc7c669add108c97802c7e2cfc266.ctex"
+uid="uid://bllb3yhae4q0t"
+path="res://.godot/imported/shotgun.png-a759eab506bb4ca68d821dbbdaf5beaf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/rocket_fire/6.png"
-dest_files=["res://.godot/imported/6.png-8bedc7c669add108c97802c7e2cfc266.ctex"]
+source_file="res://assets/textures/HUD/ammo/shotgun.png"
+dest_files=["res://.godot/imported/shotgun.png-a759eab506bb4ca68d821dbbdaf5beaf.ctex"]
 
 [params]
 

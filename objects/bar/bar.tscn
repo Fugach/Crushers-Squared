@@ -1,0 +1,299 @@
+[gd_scene format=3 uid="uid://oxairltqhi3u"]
+
+[ext_resource type="Script" uid="uid://djq0kerijcx0s" path="res://bar.gd" id="1_bk5fa"]
+[ext_resource type="Texture2D" uid="uid://reb28ak76etl" path="res://assets/textures/bar.png" id="2_325b2"]
+[ext_resource type="AudioStream" uid="uid://brgpba8na3t76" path="res://assets/sounds/ui/table/paper1.ogg" id="2_lnky7"]
+[ext_resource type="Texture2D" uid="uid://bgqo24lgn7uqx" path="res://assets/textures/bar_outlined.png" id="3_52h5n"]
+[ext_resource type="AudioStream" uid="uid://f37ccxbgb04l" path="res://assets/sounds/ui/table/paper2.ogg" id="3_gtcap"]
+[ext_resource type="Texture2D" uid="uid://dlgrdwqsc15in" path="res://assets/textures/HUD/bar_menu.png" id="4_325b2"]
+[ext_resource type="AudioStream" uid="uid://c73rscynw2ms" path="res://assets/sounds/ui/table/paper3.ogg" id="4_sv0wi"]
+[ext_resource type="AudioStream" uid="uid://tfn46umjq7bd" path="res://assets/sounds/ui/table/paper4.ogg" id="5_6jsp3"]
+[ext_resource type="Texture2D" uid="uid://crrr4v28sj2u8" path="res://assets/textures/icons/edinka.png" id="5_52h5n"]
+[ext_resource type="Texture2D" uid="uid://dur5pv62ldxej" path="res://assets/textures/HUD/edinka.png" id="6_322tj"]
+[ext_resource type="Texture2D" uid="uid://dddwg4psbt2ci" path="res://assets/textures/HUD/bar_menu_close_button_base.png" id="6_fvnox"]
+[ext_resource type="FontFile" uid="uid://cjytqbpalpudt" path="res://assets/fonts/Tall.ttf" id="7_83p5q"]
+[ext_resource type="Texture2D" uid="uid://bimdwtpo1xqax" path="res://assets/textures/HUD/bar_menu_close_button_hover.png" id="7_lnky7"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wsclq"]
+random_pitch = 1.3348398
+streams_count = 4
+stream_0/stream = ExtResource("2_lnky7")
+stream_1/stream = ExtResource("3_gtcap")
+stream_2/stream = ExtResource("4_sv0wi")
+stream_3/stream = ExtResource("5_6jsp3")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q8ivv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_325b2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_52h5n")
+}],
+"loop": 1,
+"name": &"outline",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvnox"]
+size = Vector2(60, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtcap"]
+size = Vector2(80, 53)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2f4ev"]
+random_pitch = 1.0594631
+streams_count = 4
+stream_0/stream = ExtResource("2_lnky7")
+stream_1/stream = ExtResource("3_gtcap")
+stream_2/stream = ExtResource("4_sv0wi")
+stream_3/stream = ExtResource("5_6jsp3")
+
+[sub_resource type="Animation" id="Animation_52h5n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control3/Control/Sheet:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 174)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control3/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.033333335),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.047058824, 0.047058824, 0.050980393, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control3/Control2/Edinki:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(284, -12)]
+}
+
+[sub_resource type="Animation" id="Animation_322tj"]
+resource_name = "hide"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control3/Control/Sheet:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.21763788, 1),
+"update": 0,
+"values": [Vector2(320, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control3/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.046, 0.046, 0.05, 0.99607843), Color(0.047058824, 0.047058824, 0.050980393, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control3/Control2/Edinki:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.4),
+"transitions": PackedFloat32Array(0.2588163, 0.5, 0.2332583),
+"update": 0,
+"values": [Vector2(284, 12), Vector2(284, 15), Vector2(284, -12)]
+}
+
+[sub_resource type="Animation" id="Animation_q8ivv"]
+resource_name = "show"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control3/Control/Sheet:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(0.21763788, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(320, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control3/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.047058824, 0.047058824, 0.050980393, 0), Color(0.046, 0.046, 0.05, 0.99607843)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control3/Control2/Edinki:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.4),
+"transitions": PackedFloat32Array(0.2332583, 1, 1),
+"update": 0,
+"values": [Vector2(284, -12), Vector2(284, 15), Vector2(284, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_322tj"]
+_data = {
+&"RESET": SubResource("Animation_52h5n"),
+&"hide": SubResource("Animation_322tj"),
+&"show": SubResource("Animation_q8ivv")
+}
+
+[node name="Bar" type="Node2D" unique_id=1508457607]
+script = ExtResource("1_bk5fa")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=773624760]
+offset_left = -31.0
+offset_top = -22.0
+offset_right = 32.0
+offset_bottom = 32.0
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TextureButton" unique_id=1221904794]
+position = Vector2(31, 22)
+stream = SubResource("AudioStreamRandomizer_wsclq")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1905458557]
+sprite_frames = SubResource("SpriteFrames_q8ivv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1198454977]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=367259927]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_fvnox")
+one_way_collision = true
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=678636950]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1932914477]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_gtcap")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1767897094]
+
+[node name="Control3" type="Control" parent="CanvasLayer" unique_id=374262973]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control3" unique_id=1774405758]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.047058824, 0.047058824, 0.050980393, 0)
+
+[node name="Control" type="Control" parent="CanvasLayer/Control3" unique_id=841802515]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="Sheet" type="Sprite2D" parent="CanvasLayer/Control3/Control" unique_id=1160770103]
+position = Vector2(0, 174)
+rotation = -0.04363323
+texture = ExtResource("4_325b2")
+
+[node name="Button" type="Button" parent="CanvasLayer/Control3/Control/Sheet" unique_id=139744139]
+offset_left = -303.0
+offset_top = -145.0
+offset_right = -161.0
+offset_bottom = -121.0
+theme_override_colors/font_color = Color(0, 0.05882353, 0.33333334, 1)
+theme_override_colors/font_pressed_color = Color(0.41568628, 0.4627451, 0.67058825, 1)
+theme_override_colors/font_hover_color = Color(0.41729736, 0.46333796, 0.671875, 1)
+theme_override_font_sizes/font_size = 11
+text = "X 10 Тестовое что-то"
+icon = ExtResource("5_52h5n")
+flat = true
+alignment = 0
+
+[node name="Close" type="TextureButton" parent="CanvasLayer/Control3/Control/Sheet" unique_id=1819625909]
+offset_left = -140.40033
+offset_top = -177.29297
+offset_right = -71.40033
+offset_bottom = -152.29297
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_2f4ev")
+texture_normal = ExtResource("6_fvnox")
+texture_pressed = ExtResource("7_lnky7")
+texture_hover = ExtResource("7_lnky7")
+
+[node name="Control2" type="Control" parent="CanvasLayer/Control3" unique_id=2145385139]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="Edinki" type="Sprite2D" parent="CanvasLayer/Control3/Control2" unique_id=937441338]
+position = Vector2(284, -12)
+texture = ExtResource("6_322tj")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control3/Control2/Edinki" unique_id=607784174]
+offset_left = 18.0
+offset_top = -11.0
+offset_right = 78.0
+offset_bottom = 12.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("7_83p5q")
+text = "X123"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=801525595]
+libraries/ = SubResource("AnimationLibrary_322tj")
+
+[connection signal="mouse_entered" from="TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="TextureButton" to="." method="_on_texture_button_mouse_exited"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="body_entered" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Sprite2D/Area2D" to="." method="_on_area_2d_body_exited"]
+[connection signal="pressed" from="CanvasLayer/Control3/Control/Sheet/Close" to="." method="_on_close_pressed"]
+[connection signal="animation_finished" from="CanvasLayer/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

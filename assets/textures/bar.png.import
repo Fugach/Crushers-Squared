@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bn5s8ofhhgpry"
-path="res://.godot/imported/4.png-abf7b9012324c167f33137c616693e97.ctex"
+uid="uid://reb28ak76etl"
+path="res://.godot/imported/bar.png-0a284d2b5bb1f9ece1454494bcc1c0d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/rocket_fire/4.png"
-dest_files=["res://.godot/imported/4.png-abf7b9012324c167f33137c616693e97.ctex"]
+source_file="res://assets/textures/bar.png"
+dest_files=["res://.godot/imported/bar.png-0a284d2b5bb1f9ece1454494bcc1c0d3.ctex"]
 
 [params]
 

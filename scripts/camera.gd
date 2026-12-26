@@ -11,6 +11,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_following:
 		global_position = GlobalVars.player.global_position
+		#rotation = GlobalVars.player.rotation # хахах забавно
 	if is_shaking:
 		offset = Vector2(randf_range(shake_power * -1, shake_power), randf_range(shake_power * -1, shake_power))
 	else:

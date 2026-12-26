@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqbmvf2c61nyu"
-path="res://.godot/imported/bag.png-36e555706929c86ba5c1d8eecf91a302.ctex"
+uid="uid://dddwg4psbt2ci"
+path="res://.godot/imported/bar_menu_close_button_base.png-36c598e163a5f5574c1bfaaaf7c94547.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/HUD/ammo/bag.png"
-dest_files=["res://.godot/imported/bag.png-36e555706929c86ba5c1d8eecf91a302.ctex"]
+source_file="res://assets/textures/HUD/bar_menu_close_button_base.png"
+dest_files=["res://.godot/imported/bar_menu_close_button_base.png-36c598e163a5f5574c1bfaaaf7c94547.ctex"]
 
 [params]
 

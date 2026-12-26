@@ -1,0 +1,741 @@
+[gd_scene format=3 uid="uid://dtj8jwd40fx4l"]
+
+[ext_resource type="Script" uid="uid://87kani2n8ufu" path="res://scripts/hud.gd" id="1_l25rw"]
+[ext_resource type="Texture2D" uid="uid://de4xq5wbfud5r" path="res://assets/textures/HUD/hp_bar/hp_bg.png" id="2_ruyr8"]
+[ext_resource type="Texture2D" uid="uid://od73v1s7mqk0" path="res://assets/textures/HUD/hp_bar/hp_bar_white.png" id="3_ldrxh"]
+[ext_resource type="Shader" uid="uid://dm30f0vg3j36n" path="res://assets/shaders/color_change.gdshader" id="4_n14s5"]
+[ext_resource type="Texture2D" uid="uid://b3nvrfnmoup83" path="res://assets/textures/HUD/hp_bar/hp_overlay.png" id="5_r2d6j"]
+[ext_resource type="Texture2D" uid="uid://d0ssfxit4xgte" path="res://assets/textures/HUD/hp_bar/hp_bar.png" id="6_ttqr8"]
+[ext_resource type="FontFile" uid="uid://cjytqbpalpudt" path="res://assets/fonts/Tall.ttf" id="7_62bc1"]
+[ext_resource type="Script" uid="uid://jokwl8y6beww" path="res://scripts/slots.gd" id="8_4cuiy"]
+[ext_resource type="Texture2D" uid="uid://d0lihokvpkx2s" path="res://assets/textures/HUD/slots/empty.png" id="9_ycill"]
+[ext_resource type="Texture2D" uid="uid://jy5ugiej6ajn" path="res://assets/textures/HUD/slots/current.png" id="10_2alnu"]
+[ext_resource type="AudioStream" uid="uid://bgnc62heiaiq5" path="res://assets/sounds/ui/blip/blipSelect.wav" id="11_36hlp"]
+[ext_resource type="Texture2D" uid="uid://c4upfn1eecrgn" path="res://assets/textures/UI/table/table.png" id="12_84uq5"]
+[ext_resource type="Texture2D" uid="uid://dunvc7g4f8cym" path="res://assets/textures/UI/window_buttons.png" id="13_7sag3"]
+[ext_resource type="Texture2D" uid="uid://c4unfjjs0h0k5" path="res://assets/textures/UI/X.png" id="14_fpeci"]
+[ext_resource type="Texture2D" uid="uid://btsihdgho6s3l" path="res://assets/textures/UI/X_pressed.png" id="15_c0she"]
+[ext_resource type="Texture2D" uid="uid://esdrwx1w02dr" path="res://assets/textures/UI/table/paper.png" id="16_ugfj6"]
+[ext_resource type="Texture2D" uid="uid://dwtl0kvue4k2t" path="res://assets/textures/UI/table/printer_top.png" id="17_nve1s"]
+[ext_resource type="Texture2D" uid="uid://bbdi21tlcwtsq" path="res://assets/textures/UI/tips_mouse.png" id="18_l82kq"]
+[ext_resource type="AudioStream" uid="uid://citm056lggy6f" path="res://assets/sounds/ui/close.ogg" id="19_owiin"]
+[ext_resource type="AudioStream" uid="uid://brgpba8na3t76" path="res://assets/sounds/ui/table/paper1.ogg" id="20_v628o"]
+[ext_resource type="AudioStream" uid="uid://f37ccxbgb04l" path="res://assets/sounds/ui/table/paper2.ogg" id="21_y1uq7"]
+[ext_resource type="AudioStream" uid="uid://c73rscynw2ms" path="res://assets/sounds/ui/table/paper3.ogg" id="22_fbkxa"]
+[ext_resource type="AudioStream" uid="uid://tfn46umjq7bd" path="res://assets/sounds/ui/table/paper4.ogg" id="23_pbaxn"]
+[ext_resource type="Texture2D" uid="uid://cv33a8w6ljiag" path="res://assets/textures/UI/table/micro_pc_at_home.png" id="24_i6ajr"]
+[ext_resource type="AudioStream" uid="uid://baih33bdm7vwc" path="res://assets/sounds/ui/table/choose/1.ogg" id="25_w0vtl"]
+[ext_resource type="AudioStream" uid="uid://ualniibtjdp1" path="res://assets/sounds/ui/table/choose/2.ogg" id="26_3me7h"]
+[ext_resource type="AudioStream" uid="uid://b5jra77qyt6yd" path="res://assets/sounds/ui/table/choose/3.ogg" id="27_4la1r"]
+[ext_resource type="Texture2D" uid="uid://dqitohir4rtpm" path="res://assets/textures/UI/table/pc_at_home.png" id="28_7sks4"]
+[ext_resource type="Script" uid="uid://xf684jnb7bw" path="res://scripts/quick_volume.gd" id="29_05thc"]
+[ext_resource type="Texture2D" uid="uid://xcabiap7vul7" path="res://assets/textures/UI/QuickVolume/volume1.png" id="30_5fp4c"]
+[ext_resource type="Texture2D" uid="uid://cie5c7i6jocr" path="res://assets/textures/UI/QuickVolume/volume2.png" id="31_6rjv8"]
+[ext_resource type="Texture2D" uid="uid://dixd5p4gofwpl" path="res://assets/textures/UI/QuickVolume/volume3.png" id="32_shqd0"]
+[ext_resource type="Texture2D" uid="uid://cfr0uyc8g23nq" path="res://assets/textures/UI/QuickVolume/progress.png" id="33_ha184"]
+[ext_resource type="FontFile" uid="uid://o5jco35hc1te" path="res://assets/fonts/Blocky.ttf" id="34_oj1ee"]
+[ext_resource type="AudioStream" uid="uid://csxql5nmexjnu" path="res://assets/sounds/ui/blip/blipSelect-8.wav" id="35_yylx6"]
+[ext_resource type="AudioStream" uid="uid://qwcl0hllj2ng" path="res://assets/sounds/lost.ogg" id="36_e5ym8"]
+[ext_resource type="Texture2D" uid="uid://dgl040e6ak0oh" path="res://assets/textures/HUD/ammo/rockets.png" id="37_ldrxh"]
+[ext_resource type="FontFile" uid="uid://bmqgkldwr7tqm" path="res://assets/fonts/LCD.ttf" id="38_7stbu"]
+[ext_resource type="Texture2D" uid="uid://dur5pv62ldxej" path="res://assets/textures/HUD/edinka.png" id="39_ldrxh"]
+[ext_resource type="AudioStream" uid="uid://cfc185qx4l1ha" path="res://assets/sounds/ui/edinka.wav" id="40_ldrxh"]
+[ext_resource type="Script" uid="uid://bim328jq0h2y3" path="res://scripts/restartUI.gd" id="40_ph7af"]
+[ext_resource type="AudioStream" uid="uid://bo1b0w2ob21ff" path="res://assets/sounds/ui/more_edinkas.wav" id="41_n14s5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_04wji"]
+shader = ExtResource("4_n14s5")
+shader_parameter/red = 1.0
+shader_parameter/green = 1.0
+shader_parameter/blue = 1.0
+shader_parameter/alpha = 1.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_u3ikp"]
+
+[sub_resource type="Animation" id="Animation_kq58d"]
+resource_name = "RESET"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Table/blank_paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(206, 107)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Table/printed:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(200, 150)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Table/lmb_tip:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Table/black_bg:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Table/paper:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(320, 560)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Table/paper:self_modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k1udn"]
+resource_name = "paper_hide"
+length = 0.6667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Table/paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(2, 0.5),
+"update": 0,
+"values": [Vector2(320, 180), Vector2(320, 560)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Table/paper:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.36666667, 0.56666666, 0.6666667),
+"transitions": PackedFloat32Array(1, 0, 0, 0, 0, 0),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 0.5882353), Color(1, 1, 1, 0.39215687), Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wat4s"]
+resource_name = "paper_show"
+length = 0.6667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Table/paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(320, 560), Vector2(320, 180)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Table/paper:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.33333334, 0.5, 0.6, 0.6666667),
+"transitions": PackedFloat32Array(0, 0, 0, 0, 0, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.19607843), Color(1, 1, 1, 0.39215687), Color(1, 1, 1, 0.5882353), Color(1, 1, 1, 0.78431374), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_seu75"]
+resource_name = "print"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Table/blank_paper:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-5.9604645e-08, 0.75, 0.9499999, 1.3666666, 3.1333),
+"transitions": PackedFloat32Array(1, 1, 1, 0, 1),
+"update": 0,
+"values": [Vector2(206, 120), Vector2(206, 150), Vector2(206, 150), Vector2(206, 180), Vector2(206, 107)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Table/printed:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2, 2.8666668, 3.0333333, 3.9666662, 4.0666666, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 2, 2, 2),
+"update": 0,
+"values": [Vector2(206, 150), Vector2(206, 200), Vector2(206, 200), Vector2(206, 300), Vector2(206, 300), Vector2(206, 750)]
+}
+
+[sub_resource type="Animation" id="Animation_qsp4k"]
+resource_name = "speed_up"
+length = 0.6667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Table/lmb_tip:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(0.5, 0.5),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Table/black_bg:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.6666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.84313726)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7in0u"]
+_data = {
+&"RESET": SubResource("Animation_kq58d"),
+&"paper_hide": SubResource("Animation_k1udn"),
+&"paper_show": SubResource("Animation_wat4s"),
+&"print": SubResource("Animation_seu75"),
+&"speed_up": SubResource("Animation_qsp4k")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cd064"]
+streams_count = 4
+stream_0/stream = ExtResource("20_v628o")
+stream_1/stream = ExtResource("21_y1uq7")
+stream_2/stream = ExtResource("22_fbkxa")
+stream_3/stream = ExtResource("23_pbaxn")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ddsih"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_5fp4c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_6rjv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_shqd0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_trir8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Fantiki/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(128, -13)]
+}
+
+[sub_resource type="Animation" id="Animation_02bsg"]
+resource_name = "hide_money"
+length = 0.2667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Fantiki/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1333332, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 2),
+"update": 0,
+"values": [Vector2(128, 12), Vector2(128, 15), Vector2(128, -15)]
+}
+
+[sub_resource type="Animation" id="Animation_xpslj"]
+resource_name = "shake_money"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Fantiki/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.1, 0.13333334, 0.16666667, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(128, 12), Vector2(133, 12), Vector2(123, 12), Vector2(133, 12), Vector2(123, 12), Vector2(133, 12), Vector2(128, 12)]
+}
+
+[sub_resource type="Animation" id="Animation_s3ugp"]
+resource_name = "show_money"
+length = 0.2667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD/Fantiki/Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333333, 0.26666668),
+"transitions": PackedFloat32Array(1, 0.5, 1),
+"update": 0,
+"values": [Vector2(128, -13), Vector2(128, 15), Vector2(128, 12)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ebvbn"]
+_data = {
+&"RESET": SubResource("Animation_trir8"),
+&"hide_money": SubResource("Animation_02bsg"),
+&"shake_money": SubResource("Animation_xpslj"),
+&"show_money": SubResource("Animation_s3ugp")
+}
+
+[node name="UI" type="Control" unique_id=1537382080]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="Control" parent="." unique_id=710029308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_l25rw")
+
+[node name="HP" type="Control" parent="HUD" unique_id=991605742]
+anchors_preset = 0
+offset_left = 57.0
+offset_top = 12.0
+offset_right = 97.0
+offset_bottom = 52.0
+
+[node name="Delay" type="Timer" parent="HUD/HP" unique_id=1162414877]
+wait_time = 0.25
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/HP" unique_id=239684905]
+texture = ExtResource("2_ruyr8")
+
+[node name="HPBar_smooth" type="TextureProgressBar" parent="HUD/HP" unique_id=489025148]
+layout_mode = 0
+offset_left = -55.0
+offset_top = -10.0
+offset_right = 56.0
+offset_bottom = 9.0
+texture_progress = ExtResource("3_ldrxh")
+texture_progress_offset = Vector2(3, 3)
+tint_over = Color(0.9234164, 0.9234164, 0.9234164, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="HPBar" type="TextureProgressBar" parent="HUD/HP" unique_id=1158889259]
+material = SubResource("ShaderMaterial_04wji")
+layout_mode = 0
+offset_left = -55.0
+offset_top = -10.0
+offset_right = 56.0
+offset_bottom = 9.0
+texture_over = ExtResource("5_r2d6j")
+texture_progress = ExtResource("6_ttqr8")
+texture_progress_offset = Vector2(3, 3)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="HUD/HP" unique_id=1914329681]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.049549617
+anchor_top = 0.18421075
+anchor_right = 0.7982923
+anchor_bottom = 1.657895
+offset_left = -16.981981
+offset_top = -17.368431
+offset_right = -36.931686
+offset_bottom = -29.368416
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("7_62bc1")
+theme_override_font_sizes/font_size = 16
+text = "0"
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Slots" type="Control" parent="HUD" unique_id=268019263]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+script = ExtResource("8_4cuiy")
+
+[node name="BoxContainer" type="HBoxContainer" parent="HUD/Slots" unique_id=1762298540]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -10.0
+offset_top = 4.0
+offset_right = 8.0
+offset_bottom = 22.000004
+grow_horizontal = 2
+pivot_offset = Vector2(9, 9)
+alignment = 1
+
+[node name="0" type="TextureButton" parent="HUD/Slots/BoxContainer" unique_id=589982942]
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_u3ikp")
+texture_normal = ExtResource("9_ycill")
+
+[node name="Current" type="Sprite2D" parent="HUD/Slots" unique_id=1194782173]
+position = Vector2(-9, -9)
+texture = ExtResource("10_2alnu")
+offset = Vector2(9, 9)
+
+[node name="empty" type="AudioStreamPlayer2D" parent="HUD/Slots" unique_id=458654806]
+stream = ExtResource("11_36hlp")
+volume_db = -15.0
+
+[node name="Table" type="Control" parent="HUD" unique_id=709137865]
+visible = false
+anchors_preset = 0
+
+[node name="bg" type="ColorRect" parent="HUD/Table" unique_id=1256209924]
+layout_mode = 0
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 660.0
+offset_bottom = 380.0
+color = Color(0.043137256, 0.043137256, 0.047058824, 0.99607843)
+metadata/_edit_use_anchors_ = true
+
+[node name="table" type="Sprite2D" parent="HUD/Table" unique_id=821397961]
+position = Vector2(320, 180)
+texture = ExtResource("12_84uq5")
+
+[node name="Title" type="Label" parent="HUD/Table/table" unique_id=1864685811]
+offset_left = 61.0
+offset_top = -55.0
+offset_right = 205.0
+offset_bottom = -47.0
+theme_override_font_sizes/font_size = 5
+text = "Выберите улучшение"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/Table/table" unique_id=304839325]
+position = Vector2(192, -52)
+texture = ExtResource("13_7sag3")
+
+[node name="TextureButton" type="TextureButton" parent="HUD/Table/table" unique_id=2131172175]
+offset_left = 196.0
+offset_top = -54.0
+offset_right = 206.0
+offset_bottom = -47.0
+texture_normal = ExtResource("14_fpeci")
+texture_pressed = ExtResource("15_c0she")
+texture_hover = ExtResource("15_c0she")
+texture_focused = ExtResource("14_fpeci")
+
+[node name="printed" type="Sprite2D" parent="HUD/Table" unique_id=2069929290]
+position = Vector2(200, 150)
+texture = ExtResource("16_ugfj6")
+region_enabled = true
+region_rect = Rect2(330, 181, 122, 122)
+
+[node name="papers" type="Sprite2D" parent="HUD/Table" unique_id=2089673846]
+position = Vector2(205, 106)
+texture = ExtResource("16_ugfj6")
+region_enabled = true
+region_rect = Rect2(313, 18, 141, 133)
+
+[node name="blank_paper" type="Sprite2D" parent="HUD/Table" unique_id=1134932534]
+position = Vector2(206, 107)
+texture = ExtResource("16_ugfj6")
+region_enabled = true
+region_rect = Rect2(128, 0, 130, 77)
+
+[node name="printer_top" type="Sprite2D" parent="HUD/Table" unique_id=1362938090]
+position = Vector2(202, 188)
+texture = ExtResource("17_nve1s")
+region_enabled = true
+region_rect = Rect2(126, 138, 153, 100)
+
+[node name="black_bg" type="Sprite2D" parent="HUD/Table" unique_id=1363600274]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(320.23206, 180.06749)
+rotation = -3.1415925
+scale = Vector2(160.18716, 90.10991)
+texture = ExtResource("2_ruyr8")
+region_enabled = true
+region_rect = Rect2(107, 3, 4, 4)
+
+[node name="animations" type="AnimationPlayer" parent="HUD/Table" unique_id=1258011171]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_7in0u")
+
+[node name="lmb_tip" type="Sprite2D" parent="HUD/Table" unique_id=640619498]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(399, 172)
+scale = Vector2(2, 2)
+texture = ExtResource("18_l82kq")
+region_enabled = true
+region_rect = Rect2(16, 1, 10, 14)
+
+[node name="close" type="AudioStreamPlayer2D" parent="HUD/Table" unique_id=971824819]
+stream = ExtResource("19_owiin")
+
+[node name="paper_sfx" type="AudioStreamPlayer2D" parent="HUD/Table" unique_id=242287348]
+stream = SubResource("AudioStreamRandomizer_cd064")
+
+[node name="paper_button" type="TextureButton" parent="HUD/Table" unique_id=542645570]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 261.0
+offset_right = 566.0
+offset_bottom = 288.0
+texture_normal = ExtResource("24_i6ajr")
+texture_pressed = ExtResource("24_i6ajr")
+texture_hover = ExtResource("24_i6ajr")
+texture_focused = ExtResource("24_i6ajr")
+
+[node name="Upgrade1" type="Button" parent="HUD/Table" unique_id=2014341273]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 135.0
+offset_right = 429.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 5
+autowrap_mode = 3
+autowrap_trim_flags = 0
+
+[node name="choose" type="AudioStreamPlayer2D" parent="HUD/Table/Upgrade1" unique_id=1099237308]
+position = Vector2(-383, -135)
+stream = ExtResource("25_w0vtl")
+
+[node name="Upgrade2" type="Button" parent="HUD/Table" unique_id=1520801377]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 135.0
+offset_right = 476.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 5
+autowrap_mode = 3
+autowrap_trim_flags = 0
+
+[node name="choose" type="AudioStreamPlayer2D" parent="HUD/Table/Upgrade2" unique_id=1579224730]
+position = Vector2(-383, -135)
+stream = ExtResource("26_3me7h")
+
+[node name="Upgrade3" type="Button" parent="HUD/Table" unique_id=2034002484]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 135.0
+offset_right = 523.0
+offset_bottom = 202.0
+theme_override_font_sizes/font_size = 5
+autowrap_mode = 3
+autowrap_trim_flags = 0
+
+[node name="choose" type="AudioStreamPlayer2D" parent="HUD/Table/Upgrade3" unique_id=656082274]
+position = Vector2(-383, -135)
+stream = ExtResource("27_4la1r")
+
+[node name="paper" type="Sprite2D" parent="HUD/Table" unique_id=1136307378]
+position = Vector2(320, 560)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("28_7sks4")
+
+[node name="QuickVolume" type="Control" parent="HUD" unique_id=58610771]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+script = ExtResource("29_05thc")
+
+[node name="Bg" type="AnimatedSprite2D" parent="HUD/QuickVolume" unique_id=1709965240]
+sprite_frames = SubResource("SpriteFrames_ddsih")
+
+[node name="Progress" type="TextureProgressBar" parent="HUD/QuickVolume/Bg" unique_id=740042227]
+offset_left = -48.0
+offset_top = -44.0
+offset_right = 52.0
+offset_bottom = 20.0
+value = 100.0
+texture_progress = ExtResource("33_ha184")
+
+[node name="Percent" type="Label" parent="HUD/QuickVolume/Bg" unique_id=346712564]
+offset_left = -20.0
+offset_top = 21.0
+offset_right = 26.0
+offset_bottom = 44.0
+theme_override_fonts/font = ExtResource("34_oj1ee")
+theme_override_font_sizes/font_size = 8
+text = "100 %"
+horizontal_alignment = 1
+
+[node name="Display_timer" type="Timer" parent="HUD/QuickVolume" unique_id=419115430]
+one_shot = true
+
+[node name="Blip" type="AudioStreamPlayer2D" parent="HUD/QuickVolume" unique_id=962000792]
+stream = ExtResource("35_yylx6")
+
+[node name="Cooldown" type="Timer" parent="HUD/QuickVolume" unique_id=1487009312]
+wait_time = 0.025
+one_shot = true
+
+[node name="lost" type="AudioStreamPlayer2D" parent="HUD" unique_id=1938341091]
+stream = ExtResource("36_e5ym8")
+max_distance = 357357.0
+bus = &"Atmosphere"
+
+[node name="Ammo" type="Control" parent="HUD" unique_id=1621942911]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Bag" type="Sprite2D" parent="HUD/Ammo" unique_id=1379093327]
+position = Vector2(-54, -44)
+texture = ExtResource("37_ldrxh")
+
+[node name="Label" type="Label" parent="HUD/Ammo/Bag" unique_id=349179011]
+offset_left = -26.0
+offset_top = 20.0
+offset_right = 7.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("38_7stbu")
+theme_override_font_sizes/font_size = 8
+text = "99:99"
+
+[node name="ShakeTimer" type="Timer" parent="HUD" unique_id=1674721193]
+
+[node name="Fantiki" type="Control" parent="HUD" unique_id=1325957502]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="HUD/Fantiki" unique_id=548319766]
+position = Vector2(128, -13)
+texture = ExtResource("39_ldrxh")
+
+[node name="Label" type="Label" parent="HUD/Fantiki/Sprite2D" unique_id=576568663]
+offset_left = 18.0
+offset_top = -11.0
+offset_right = 78.0
+offset_bottom = 12.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("7_62bc1")
+text = "X123"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="first" type="AudioStreamPlayer2D" parent="HUD/Fantiki/Sprite2D" unique_id=855804076]
+stream = ExtResource("40_ldrxh")
+
+[node name="more" type="AudioStreamPlayer2D" parent="HUD/Fantiki/Sprite2D" unique_id=1794668483]
+stream = ExtResource("41_n14s5")
+
+[node name="DisplayTimer" type="Timer" parent="HUD/Fantiki" unique_id=796562352]
+wait_time = 3.0
+
+[node name="Restart" type="Control" parent="." unique_id=843296648]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("40_ph7af")
+
+[node name="Pause" type="Control" parent="." unique_id=1852011979]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=109500150]
+libraries/ = SubResource("AnimationLibrary_ebvbn")
+
+[connection signal="timeout" from="HUD/HP/Delay" to="HUD" method="_on_timer_timeout"]
+[connection signal="value_changed" from="HUD/HP/HPBar" to="HUD" method="_on_hp_bar_value_changed"]
+[connection signal="mouse_entered" from="HUD/Table/Upgrade1" to="HUD" method="_on_upgrade_1_mouse_entered"]
+[connection signal="mouse_entered" from="HUD/Table/Upgrade2" to="HUD" method="_on_upgrade_2_mouse_entered"]
+[connection signal="mouse_entered" from="HUD/Table/Upgrade3" to="HUD" method="_on_upgrade_3_mouse_entered"]
+[connection signal="timeout" from="HUD/QuickVolume/Display_timer" to="HUD/QuickVolume" method="_on_display_timer_timeout"]
+[connection signal="timeout" from="HUD/ShakeTimer" to="HUD" method="_on_shake_timer_timeout"]
+[connection signal="timeout" from="HUD/Fantiki/DisplayTimer" to="HUD" method="_on_display_timer_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="HUD" method="_on_animation_player_animation_finished"]

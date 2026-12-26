@@ -19,11 +19,10 @@ var textures : Dictionary = {
 var current : int = 0
 
 func _ready() -> void:
-	update()
 	selector.global_position = ui_slots.get(current).global_position
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	selector.global_position = lerp(
 		selector.global_position,
 		ui_slots.get(current).global_position,
@@ -33,18 +32,26 @@ func _process(delta: float) -> void:
 func add_slot() -> void:
 	if len(ui_slots) > 8:
 		return
-	GlobalVars.player.inventory[len(GlobalVars.player.inventory)] = null
 	var new_slot : TextureButton = TextureButton.new()
 	new_slot.texture_normal = EMPTY
 	new_slot.pressed.connect(func select() -> void: current = len(ui_slots))
 	new_slot.name = str(len(ui_slots))
 	box_container.add_child(new_slot)
 	ui_slots.append(new_slot)
+	if len(GlobalVars.player.inventory) != len(ui_slots):
+		GlobalVars.player.inventory[len(GlobalVars.player.inventory)] = null
 	update()
+
+
+func check() -> void:
+	if len(ui_slots) < len(GlobalVars.player.inventory):
+		print('Adding more ', len(GlobalVars.player.inventory) - len(ui_slots), ' slots to HUD')
+		for i in range(len(GlobalVars.player.inventory) - len(ui_slots)):
+			add_slot()
 
 func update() -> void:
 	if GlobalVars.player == null:
-		return
+		push_error('no player no slots')
 	for i in range(len(ui_slots)):
 		var slot : TextureButton = ui_slots[i]
 		var weapon : Node2D = GlobalVars.player.inventory.get(i)

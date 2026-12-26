@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsmne04tcm854"
-path="res://.godot/imported/3.png-3f9c481683c8c8cf761ce7d22a44baae.ctex"
+uid="uid://crrr4v28sj2u8"
+path="res://.godot/imported/edinka.png-1624f140d9d05804552811f3262af9e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/rocket_fire/3.png"
-dest_files=["res://.godot/imported/3.png-3f9c481683c8c8cf761ce7d22a44baae.ctex"]
+source_file="res://assets/textures/icons/edinka.png"
+dest_files=["res://.godot/imported/edinka.png-1624f140d9d05804552811f3262af9e8.ctex"]
 
 [params]
 
